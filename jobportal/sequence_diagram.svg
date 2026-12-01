@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2050" height="2300" viewBox="0 0 2050 2300">
+  <defs>
+    <style>
+      .bg { fill: #eef4fa; }
+      .frame { fill: #fbfdff; stroke: #7b9dbc; stroke-width: 2.6; }
+      .title { font: 700 30px 'Segoe UI', Arial, sans-serif; fill: #17324d; }
+      .subtitle { font: 600 16px 'Segoe UI', Arial, sans-serif; fill: #43607a; }
+      .participant { fill: #ffffff; stroke: #6f93b5; stroke-width: 2.1; }
+      .participant-text { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #17324d; }
+      .lifeline { stroke: #93aac0; stroke-width: 1.7; stroke-dasharray: 8 7; }
+      .activation { fill: #dfeaf5; stroke: #7b9dbc; stroke-width: 1.4; }
+      .msg { stroke: #5f7486; stroke-width: 2.1; fill: none; }
+      .ret { stroke: #7f95a7; stroke-width: 1.9; fill: none; stroke-dasharray: 8 6; }
+      .msg-text { font: 600 13px 'Segoe UI', Arial, sans-serif; fill: #223647; }
+      .frag { fill: none; stroke: #7b9dbc; stroke-width: 1.8; }
+      .frag-label { fill: #fff7da; stroke: #caa32f; stroke-width: 1.4; }
+      .frag-text { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #8a6200; }
+      .guard { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #8a6200; }
+      .note { font: 600 13px 'Segoe UI', Arial, sans-serif; fill: #43607a; }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#5f7486"/>
+    </marker>
+    <marker id="arrowRet" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#7f95a7"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="2050" height="2300" class="bg"/>
+  <rect x="45" y="38" width="1960" height="2210" rx="18" ry="18" class="frame"/>
+
+  <text x="1025" y="82" text-anchor="middle" class="title">AI Powered Job Recommendation System</text>
+  <text x="1025" y="110" text-anchor="middle" class="subtitle">Sequence Diagram</text>
+
+  <!-- Participants -->
+  <rect x="55" y="150" width="150" height="46" rx="10" ry="10" class="participant"/>
+  <text x="130" y="178" text-anchor="middle" class="participant-text">User (Candidate)</text>
+
+  <rect x="255" y="150" width="140" height="46" rx="10" ry="10" class="participant"/>
+  <text x="325" y="178" text-anchor="middle" class="participant-text">Portal UI</text>
+
+  <rect x="450" y="150" width="140" height="46" rx="10" ry="10" class="participant"/>
+  <text x="520" y="178" text-anchor="middle" class="participant-text">Auth Service</text>
+
+  <rect x="645" y="150" width="150" height="46" rx="10" ry="10" class="participant"/>
+  <text x="720" y="178" text-anchor="middle" class="participant-text">Profile Service</text>
+
+  <rect x="845" y="150" width="130" height="46" rx="10" ry="10" class="participant"/>
+  <text x="910" y="178" text-anchor="middle" class="participant-text">Job Service</text>
+
+  <rect x="1030" y="150" width="210" height="46" rx="10" ry="10" class="participant"/>
+  <text x="1135" y="178" text-anchor="middle" class="participant-text">Recommendation Engine</text>
+
+  <rect x="1275" y="150" width="200" height="46" rx="10" ry="10" class="participant"/>
+  <text x="1375" y="178" text-anchor="middle" class="participant-text">Application Service</text>
+
+  <rect x="1515" y="150" width="130" height="46" rx="10" ry="10" class="participant"/>
+  <text x="1580" y="178" text-anchor="middle" class="participant-text">HR/Admin</text>
+
+  <rect x="1685" y="150" width="190" height="46" rx="10" ry="10" class="participant"/>
+  <text x="1780" y="178" text-anchor="middle" class="participant-text">Interview Service</text>
+
+  <!-- Lifelines -->
+  <line x1="130" y1="196" x2="130" y2="2130" class="lifeline"/>
+  <line x1="325" y1="196" x2="325" y2="2130" class="lifeline"/>
+  <line x1="520" y1="196" x2="520" y2="2130" class="lifeline"/>
+  <line x1="720" y1="196" x2="720" y2="2130" class="lifeline"/>
+  <line x1="910" y1="196" x2="910" y2="2130" class="lifeline"/>
+  <line x1="1135" y1="196" x2="1135" y2="2130" class="lifeline"/>
+  <line x1="1375" y1="196" x2="1375" y2="2130" class="lifeline"/>
+  <line x1="1580" y1="196" x2="1580" y2="2130" class="lifeline"/>
+  <line x1="1780" y1="196" x2="1780" y2="2130" class="lifeline"/>
+
+  <!-- Activation bars -->
+  <rect x="318" y="252" width="14" height="1740" class="activation"/>
+  <rect x="513" y="432" width="14" height="118" class="activation"/>
+  <rect x="713" y="612" width="14" height="238" class="activation"/>
+  <rect x="903" y="1062" width="14" height="178" class="activation"/>
+  <rect x="1128" y="1362" width="14" height="118" class="activation"/>
+  <rect x="1368" y="1632" width="14" height="478" class="activation"/>
+  <rect x="1573" y="1872" width="14" height="118" class="activation"/>
+  <rect x="1773" y="1992" width="14" height="118" class="activation"/>
+
+  <!-- 1-4 -->
+  <line x1="130" y1="260" x2="325" y2="260" class="msg" marker-end="url(#arrow)"/>
+  <text x="227" y="250" text-anchor="middle" class="msg-text">1. openPortal()</text>
+
+  <line x1="325" y1="320" x2="130" y2="320" class="ret" marker-end="url(#arrowRet)"/>
+  <text x="227" y="310" text-anchor="middle" class="msg-text">2. showLoginPage()</text>
+
+  <line x1="130" y1="380" x2="325" y2="380" class="msg" marker-end="url(#arrow)"/>
+  <text x="227" y="370" text-anchor="middle" class="msg-text">3. enterCredentials()</text>
+
+  <line x1="325" y1="440" x2="520" y2="440" class="msg" marker-end="url(#arrow)"/>
+  <text x="422" y="430" text-anchor="middle" class="msg-text">4. login(username, password)</text>
+
+  <!-- alt -->
+  <rect x="230" y="490" width="390" height="360" class="frag"/>
+  <rect x="230" y="490" width="48" height="24" class="frag-label"/>
+  <text x="254" y="507" text-anchor="middle" class="frag-text">alt</text>
+  <line x1="230" y1="760" x2="620" y2="760" class="frag"/>
+  <text x="315" y="525" class="guard">[Login success]</text>
+  <text x="315" y="790" class="guard">[Login failure]</text>
+
+  <line x1="520" y1="540" x2="325" y2="540" class="ret" marker-end="url(#arrowRet)"/>
+  <text x="422" y="530" text-anchor="middle" class="msg-text">5. authSuccess(userId)</text>
+
+  <line x1="325" y1="620" x2="720" y2="620" class="msg" marker-end="url(#arrow)"/>
+  <text x="522" y="610" text-anchor="middle" class="msg-text">6. getProfile(userId)</text>
+
+  <line x1="720" y1="680" x2="325" y2="680" class="ret" marker-end="url(#arrowRet)"/>
+  <text x="522" y="670" text-anchor="middle" class="msg-text">7. profileData()</text>
+
+  <line x1="325" y1="740" x2="720" y2="740" class="msg" marker-end="url(#arrow)"/>
+  <text x="522" y="730" text-anchor="middle" class="msg-text">8. getResume(userId)</text>
+
+  <line x1="720" y1="800" x2="325" y2="800" class="ret" marker-end="url(#arrowRet)"/>
+  <text x="522" y="790" text-anchor="middle" class="msg-text">9. resumeData(resume)</text>
+
+  <line x1="520" y1="820" x2="325" y2="820" class="ret" marker-end="url(#arrowRet)"/>
+  <text x="422" y="810" text-anchor="middle" class="msg-text">authFailure(error)</text>
+
+  <line x1="325" y1="840" x2="130" y2="840" class="ret" marker-end="url(#arrowRet)"/>
+  <text x="227" y="830" text-anchor="middle" class="msg-text">showLoginError()</text>
+
+  <!-- loop -->
+  <rect x="90" y="910" width="930" height="420" class="frag"/>
+  <rect x="90" y="910" width="54" height="24" class="frag-label"/>
+  <text x="117" y="927" text-anchor="middle" class="frag-text">loop</text>
+  <text x="175" y="946" class="guard">[Browse/Search jobs]</text>
+
+  <line x1="130" y1="980" x2="325" y2="980" class="msg" marker-end="url(#arrow)"/>
+  <text x="227" y="970" text-anchor="middle" class="msg-text">10. searchJobs(criteria)</text>
+
+  <line x1="325" y1="1040" x2="910" y2="1040" class="msg" marker-end="url(#arrow)"/>
+  <text x="617" y="1030" text-anchor="middle" class="msg-text">11. getJobs(criteria)</text>
+
+  <line x1="910" y1="1100" x2="325" y2="1100" class="ret" marker-end="url(#arrowRet)"/>
+  <text x="617" y="1090" text-anchor="middle" class="msg-text">12. jobList()</text>
+
+  <line x1="130" y1="1160" x2="325" y2="1160" class="msg" marker-end="url(#arrow)"/>
+  <text x="227" y="1150" text-anchor="middle" class="msg-text">13. selectJob(jobId)</text>
+
+  <line x1="325" y1="1220" x2="910" y2="1220" class="msg" marker-end="url(#arrow)"/>
+  <text x="617" y="1210" text-anchor="middle" class="msg-text">14. getJobDetails(jobId)</text>
+
+  <line x1="910" y1="1280" x2="325" y2="1280" class="ret" marker-end="url(#arrowRet)"/>
+  <text x="617" y="1270" text-anchor="middle" class="msg-text">15. jobDetails()</text>
+
+  <!-- 16-17 -->
+  <line x1="325" y1="1360" x2="1135" y2="1360" class="msg" marker-end="url(#arrow)"/>
+  <text x="730" y="1350" text-anchor="middle" class="msg-text">16. generateRecommendations(resume, jobData)</text>
+
+  <line x1="1135" y1="1420" x2="325" y2="1420" class="ret" marker-end="url(#arrowRet)"/>
+  <text x="730" y="1410" text-anchor="middle" class="msg-text">17. recommendedJobs(matchScore)</text>
+
+  <!-- opt -->
+  <rect x="90" y="1490" width="1770" height="680" class="frag"/>
+  <rect x="90" y="1490" width="48" height="24" class="frag-label"/>
+  <text x="114" y="1507" text-anchor="middle" class="frag-text">opt</text>
+  <text x="170" y="1522" class="guard">[User applies for a job]</text>
+
+  <line x1="130" y1="1560" x2="325" y2="1560" class="msg" marker-end="url(#arrow)"/>
+  <text x="227" y="1550" text-anchor="middle" class="msg-text">18. applyJob(jobId)</text>
+
+  <line x1="325" y1="1620" x2="1375" y2="1620" class="msg" marker-end="url(#arrow)"/>
+  <text x="850" y="1610" text-anchor="middle" class="msg-text">19. validateApplication(userId, jobId)</text>
+
+  <line x1="325" y1="1680" x2="1375" y2="1680" class="msg" marker-end="url(#arrow)"/>
+  <text x="850" y="1670" text-anchor="middle" class="msg-text">20. createApplication(userId, jobId, matchScore)</text>
+
+  <line x1="1375" y1="1740" x2="325" y2="1740" class="ret" marker-end="url(#arrowRet)"/>
+  <text x="850" y="1730" text-anchor="middle" class="msg-text">21. applicationCreated(appId)</text>
+
+  <line x1="1375" y1="1800" x2="1580" y2="1800" class="msg" marker-end="url(#arrow)"/>
+  <text x="1477" y="1790" text-anchor="middle" class="msg-text">22. reviewApplication(appId)</text>
+
+  <line x1="1580" y1="1860" x2="1375" y2="1860" class="ret" marker-end="url(#arrowRet)"/>
+  <text x="1477" y="1850" text-anchor="middle" class="msg-text">23. updateStatus(shortlisted)</text>
+
+  <line x1="1375" y1="1920" x2="1780" y2="1920" class="msg" marker-end="url(#arrow)"/>
+  <text x="1577" y="1910" text-anchor="middle" class="msg-text">24. conductInterview(appId)</text>
+
+  <line x1="1780" y1="1980" x2="1375" y2="1980" class="ret" marker-end="url(#arrowRet)"/>
+  <text x="1577" y="1970" text-anchor="middle" class="msg-text">25. interviewResult(status, score)</text>
+
+  <line x1="1375" y1="2040" x2="325" y2="2040" class="ret" marker-end="url(#arrowRet)"/>
+  <text x="850" y="2030" text-anchor="middle" class="msg-text">26. finalResult(status, score)</text>
+
+  <line x1="325" y1="2100" x2="130" y2="2100" class="ret" marker-end="url(#arrowRet)"/>
+  <text x="227" y="2090" text-anchor="middle" class="msg-text">27. displayFinalResult()</text>
+
+  <text x="90" y="2190" class="note">UML sequence rules used: participants at top, lifelines, activation bars, solid request arrows, dashed response arrows, and alt / loop / opt fragments.</text>
+</svg>

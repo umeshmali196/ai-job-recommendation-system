@@ -1,0 +1,382 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .hr-shell {
+        width: min(1320px, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: 1.5rem 0 2.5rem;
+    }
+
+    .hr-layout {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 1.25rem;
+        align-items: start;
+    }
+
+    .hr-sidebar,
+    .hr-panel {
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
+    }
+
+    .hr-sidebar {
+        position: sticky;
+        top: 92px;
+        padding: 1rem;
+    }
+
+    .hr-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .hr-brand-icon {
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #ffffff;
+    }
+
+    .hr-nav {
+        display: grid;
+        gap: 0.45rem;
+        margin-top: 1rem;
+    }
+
+    .hr-nav a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.75rem;
+        border-radius: 8px;
+        color: #0f172a;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .hr-nav a:hover,
+    .hr-nav a.active {
+        background: #eff6ff;
+        color: #1d4ed8;
+    }
+
+    .hr-main {
+        min-width: 0;
+    }
+
+    .hr-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .hr-title {
+        margin: 0;
+        font-size: clamp(1.8rem, 3vw, 2.55rem);
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .hr-muted {
+        color: #64748b;
+    }
+
+    .hr-filter {
+        display: flex;
+        gap: 0.6rem;
+        min-width: min(100%, 360px);
+    }
+
+    .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.85rem;
+        margin-bottom: 1rem;
+    }
+
+    .metric-card {
+        padding: 1rem;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 8px;
+        background: #ffffff;
+    }
+
+    .metric-label {
+        color: #64748b;
+        font-size: 0.76rem;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    .metric-value {
+        margin-top: 0.25rem;
+        color: #0f172a;
+        font-size: 1.8rem;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    .hr-content-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 1rem;
+    }
+
+    .hr-panel {
+        padding: 1.1rem;
+    }
+
+    .pipeline-table {
+        min-width: 760px;
+    }
+
+    .status-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.35rem 0.6rem;
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        border-radius: 999px;
+        background: #f8fafc;
+        color: #334155;
+        font-size: 0.78rem;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .decision-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        justify-content: flex-end;
+    }
+
+    .candidate-card {
+        padding: 0.9rem;
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        border-radius: 8px;
+        background: #ffffff;
+    }
+
+    .score-stack {
+        display: grid;
+        gap: 0.55rem;
+    }
+
+    @media (max-width: 1100px) {
+        .hr-layout,
+        .hr-content-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .hr-sidebar {
+            position: static;
+        }
+
+        .hr-nav {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hr-shell {
+            width: min(100% - 1rem, 1320px);
+            padding-top: 1rem;
+        }
+
+        .hr-header,
+        .hr-filter {
+            flex-direction: column;
+        }
+
+        .hr-filter,
+        .hr-filter .form-select,
+        .hr-filter .btn {
+            width: 100%;
+        }
+
+        .metric-grid,
+        .hr-nav {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="hr-shell">
+    {% if messages %}
+        <div class="mb-3">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="hr-layout">
+        <aside class="hr-sidebar">
+            <div class="hr-brand">
+                <span class="hr-brand-icon"><i class="fa-solid fa-user-tie"></i></span>
+                <div>
+                    <div class="fw-bold">HR Workspace</div>
+                    <div class="small hr-muted">Recruitment control</div>
+                </div>
+            </div>
+            <nav class="hr-nav" aria-label="HR dashboard filters">
+                <a class="{% if not active_status %}active{% endif %}" href="{% url 'hr_dashboard' %}">
+                    <span><i class="fa-solid fa-table-columns me-2"></i>All</span>
+                    <span>{{ metrics.total }}</span>
+                </a>
+                <a class="{% if active_status == 'Under Review' %}active{% endif %}" href="{% url 'hr_dashboard' %}?status=Under%20Review">
+                    <span><i class="fa-solid fa-magnifying-glass-chart me-2"></i>Review</span>
+                    <span>{{ metrics.under_review }}</span>
+                </a>
+                <a class="{% if active_status == 'Interview Completed' %}active{% endif %}" href="{% url 'hr_dashboard' %}?status=Interview%20Completed">
+                    <span><i class="fa-solid fa-comments me-2"></i>Decision</span>
+                    <span>{{ metrics.interview_completed|default:0 }}</span>
+                </a>
+                <a class="{% if active_status == 'Selected' %}active{% endif %}" href="{% url 'hr_dashboard' %}?status=Selected">
+                    <span><i class="fa-solid fa-circle-check me-2"></i>Selected</span>
+                    <span>{{ metrics.selected }}</span>
+                </a>
+                <a class="{% if active_status == 'Rejected' %}active{% endif %}" href="{% url 'hr_dashboard' %}?status=Rejected">
+                    <span><i class="fa-solid fa-circle-xmark me-2"></i>Rejected</span>
+                    <span>{{ metrics.rejected }}</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="hr-main">
+            <div class="hr-header">
+                <div>
+                    <h1 class="hr-title">HR Review Dashboard</h1>
+                    <p class="hr-muted mb-0">Review candidates, schedule interviews, and approve or reject candidates after interviews.</p>
+                </div>
+                <form method="get" class="hr-filter">
+                    <select name="status" class="form-select">
+                        <option value="">All statuses</option>
+                        {% for value, label in status_choices %}
+                            <option value="{{ value }}" {% if active_status == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fa-solid fa-filter me-1"></i>Filter
+                    </button>
+                </form>
+            </div>
+
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Total Applications</div>
+                    <div class="metric-value">{{ metrics.total }}</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Under Review</div>
+                    <div class="metric-value">{{ metrics.under_review }}</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Interview Done</div>
+                    <div class="metric-value">{{ metrics.interview_completed|default:0 }}</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Average Match</div>
+                    <div class="metric-value">{{ metrics.average_match|floatformat:0 }}%</div>
+                </div>
+            </div>
+
+            <div class="hr-content-grid">
+                <section class="hr-panel">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h2 class="h4 mb-1">Application Pipeline</h2>
+                            <div class="small hr-muted">Use Review to schedule interviews or take final decisions.</div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle pipeline-table">
+                            <thead>
+                                <tr>
+                                    <th>Candidate</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Resume</th>
+                                    <th>Interview</th>
+                                    <th>Final</th>
+                                    <th class="text-end">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for app in applications %}
+                                    <tr>
+                                        <td>
+                                            <div class="fw-semibold">{{ app.full_name }}</div>
+                                            <div class="text-muted small">{{ app.email }}</div>
+                                        </td>
+                                        <td>
+                                            <div class="fw-semibold">{{ app.job.title }}</div>
+                                            <div class="text-muted small">{{ app.job.company }}</div>
+                                        </td>
+                                        <td><span class="status-pill">{{ app.status }}</span></td>
+                                        <td>{{ app.resume_score|floatformat:0 }}%</td>
+                                        <td>{{ app.interview_score|floatformat:0 }}%</td>
+                                        <td>{{ app.final_score|floatformat:0 }}%</td>
+                                        <td>
+                                            <div class="decision-row">
+                                                {% if app.status == "Interview Completed" or app.status == "Selected" or app.status == "Rejected" %}
+                                                    <a href="{% url 'hr_application_review' app.id %}#decision-panel" class="btn btn-sm btn-success">Approve</a>
+                                                    <a href="{% url 'hr_application_review' app.id %}#decision-panel" class="btn btn-sm btn-outline-danger">Reject</a>
+                                                {% else %}
+                                                    <a href="{% url 'hr_application_review' app.id %}" class="btn btn-sm btn-primary">Review</a>
+                                                {% endif %}
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% empty %}
+                                    <tr>
+                                        <td colspan="7" class="text-center text-muted py-4">No applications found for this filter.</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <aside class="hr-panel">
+                    <h2 class="h4 mb-3">Top Candidates</h2>
+                    <div class="score-stack">
+                        {% for app in top_candidates %}
+                            <div class="candidate-card">
+                                <div class="d-flex justify-content-between align-items-start gap-3">
+                                    <div>
+                                        <div class="fw-semibold">{{ app.full_name }}</div>
+                                        <div class="text-muted small">{{ app.job.title }}</div>
+                                    </div>
+                                    <span class="badge text-bg-primary">{{ app.final_score|floatformat:0 }}%</span>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2 mt-3">
+                                    <span class="badge text-bg-light border">Resume {{ app.resume_score|floatformat:0 }}%</span>
+                                    <span class="badge text-bg-light border">Interview {{ app.interview_score|floatformat:0 }}%</span>
+                                </div>
+                                <a href="{% url 'hr_application_review' app.id %}" class="btn btn-sm btn-outline-primary w-100 mt-3">Open Review</a>
+                            </div>
+                        {% empty %}
+                            <div class="rounded bg-light p-4 text-center text-muted">Top candidates will appear here as interviews are completed.</div>
+                        {% endfor %}
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}

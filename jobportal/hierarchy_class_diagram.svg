@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1540" viewBox="0 0 1900 1540">
+  <defs>
+    <style>
+      .bg { fill: #eef4fa; }
+      .panel { fill: #fbfdff; stroke: none; }
+      .classbox { fill: #ffffff; stroke: #7b9dbc; stroke-width: 2; }
+      .header { fill: #f3f8fc; stroke: #7b9dbc; stroke-width: 2; }
+      .divider { stroke: #7b9dbc; stroke-width: 1.4; }
+      .assoc { stroke: #5f7486; stroke-width: 2.1; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .dep { stroke: #5f7486; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 8 6; }
+      .title { font: 700 32px 'Segoe UI', Arial, sans-serif; fill: #17324d; }
+      .subtitle { font: 600 18px 'Segoe UI', Arial, sans-serif; fill: #43607a; }
+      .class-name { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #17324d; }
+      .member { font: 500 15px 'Segoe UI', Arial, sans-serif; fill: #223647; }
+      .mult { font: 600 12px 'Segoe UI', Arial, sans-serif; fill: #17324d; }
+      .rel { font: 600 13px 'Segoe UI', Arial, sans-serif; fill: #17324d; }
+      .note-box { fill: #fff7da; stroke: #caa32f; stroke-width: 1.5; }
+      .note { font: 600 13px 'Segoe UI', Arial, sans-serif; fill: #8a6200; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1900" height="1540" class="bg"/>
+  <rect x="32" y="28" width="1836" height="1480" rx="18" ry="18" class="panel"/>
+
+  <text x="950" y="76" text-anchor="middle" class="title">AI Powered Job Recommendation System</text>
+  <text x="950" y="106" text-anchor="middle" class="subtitle">Class Diagram </text>
+
+  <!-- User -->
+  <rect x="70" y="170" width="340" height="300" rx="12" ry="12" class="classbox"/>
+  <rect x="70" y="170" width="340" height="46" rx="12" ry="12" class="header"/>
+  <line x1="70" y1="216" x2="410" y2="216" class="divider"/>
+  <line x1="70" y1="358" x2="410" y2="358" class="divider"/>
+  <text x="240" y="198" text-anchor="middle" class="class-name">User</text>
+  <text x="88" y="244" class="member">- userId : int</text>
+  <text x="88" y="270" class="member">- username : String</text>
+  <text x="88" y="296" class="member">- email : String</text>
+  <text x="88" y="322" class="member">- authProvider : String</text>
+  <text x="88" y="348" class="member">- googleAccountEmail : String</text>
+  <text x="88" y="388" class="member">+ login() : boolean</text>
+  <text x="88" y="414" class="member">+ loginWithGoogle() : boolean</text>
+  <text x="88" y="440" class="member">+ updateProfile() : void</text>
+
+  <!-- Profile -->
+  <rect x="70" y="540" width="340" height="210" rx="12" ry="12" class="classbox"/>
+  <rect x="70" y="540" width="340" height="46" rx="12" ry="12" class="header"/>
+  <line x1="70" y1="586" x2="410" y2="586" class="divider"/>
+  <line x1="70" y1="676" x2="410" y2="676" class="divider"/>
+  <text x="240" y="568" text-anchor="middle" class="class-name">Profile</text>
+  <text x="88" y="614" class="member">- profileId : int</text>
+  <text x="88" y="640" class="member">- skills : Text</text>
+  <text x="88" y="666" class="member">- resume : File</text>
+  <text x="88" y="706" class="member">+ uploadResume() : void</text>
+
+  <!-- Job -->
+  <rect x="1250" y="170" width="350" height="260" rx="12" ry="12" class="classbox"/>
+  <rect x="1250" y="170" width="350" height="46" rx="12" ry="12" class="header"/>
+  <line x1="1250" y1="216" x2="1600" y2="216" class="divider"/>
+  <line x1="1250" y1="358" x2="1600" y2="358" class="divider"/>
+  <text x="1425" y="198" text-anchor="middle" class="class-name">Job</text>
+  <text x="1268" y="244" class="member">- jobId : int</text>
+  <text x="1268" y="270" class="member">- title : String</text>
+  <text x="1268" y="296" class="member">- company : String</text>
+  <text x="1268" y="322" class="member">- location : String</text>
+  <text x="1268" y="348" class="member">- category : String</text>
+  <text x="1268" y="388" class="member">+ getSkillsList() : List&lt;String&gt;</text>
+  <text x="1268" y="414" class="member">+ publish() : void</text>
+
+  <!-- Application -->
+  <rect x="620" y="320" width="500" height="300" rx="12" ry="12" class="classbox"/>
+  <rect x="620" y="320" width="500" height="46" rx="12" ry="12" class="header"/>
+  <line x1="620" y1="366" x2="1120" y2="366" class="divider"/>
+  <line x1="620" y1="508" x2="1120" y2="508" class="divider"/>
+  <text x="870" y="348" text-anchor="middle" class="class-name">Application</text>
+  <text x="638" y="394" class="member">- applicationId : int</text>
+  <text x="638" y="420" class="member">- status : String</text>
+  <text x="638" y="446" class="member">- matchScore : float</text>
+  <text x="638" y="472" class="member">- interviewScore : float</text>
+  <text x="638" y="498" class="member">- appliedAt : DateTime</text>
+  <text x="638" y="538" class="member">+ submit() : void</text>
+  <text x="638" y="564" class="member">+ updateStatus() : void</text>
+  <text x="638" y="590" class="member">+ scheduleInterview() : void</text>
+
+  <!-- Recommendation -->
+  <rect x="1250" y="520" width="350" height="210" rx="12" ry="12" class="classbox"/>
+  <rect x="1250" y="520" width="350" height="46" rx="12" ry="12" class="header"/>
+  <line x1="1250" y1="566" x2="1600" y2="566" class="divider"/>
+  <line x1="1250" y1="656" x2="1600" y2="656" class="divider"/>
+  <text x="1425" y="548" text-anchor="middle" class="class-name">Recommendation</text>
+  <text x="1268" y="594" class="member">- recommendationId : int</text>
+  <text x="1268" y="620" class="member">- matchScore : float</text>
+  <text x="1268" y="646" class="member">- recommendedAt : DateTime</text>
+  <text x="1268" y="686" class="member">+ recommendJobs() : List&lt;Job&gt;</text>
+
+  <!-- Dashboard -->
+  <rect x="150" y="820" width="760" height="340" rx="12" ry="12" class="classbox"/>
+  <rect x="150" y="820" width="760" height="46" rx="12" ry="12" class="header"/>
+  <line x1="150" y1="866" x2="910" y2="866" class="divider"/>
+  <line x1="150" y1="1024" x2="910" y2="1024" class="divider"/>
+  <text x="530" y="848" text-anchor="middle" class="class-name">Dashboard</text>
+  <text x="168" y="894" class="member">- applications : List&lt;Application&gt;</text>
+  <text x="168" y="920" class="member">- recommendedJobs : List&lt;Job&gt;</text>
+  <text x="168" y="946" class="member">- users : List&lt;User&gt;</text>
+  <text x="168" y="972" class="member">- socialAccounts : List&lt;SocialAccount&gt;</text>
+  <text x="168" y="998" class="member">- deletedJobs : List&lt;Job&gt;</text>
+  <text x="168" y="1072" class="member">+ loadDashboard() : void</text>
+  <text x="168" y="1098" class="member">+ manageJobs() : void</text>
+  <text x="168" y="1124" class="member">+ manageUsers() : void</text>
+  <text x="168" y="1150" class="member">+ manageSocialAccounts() : void</text>
+
+  <!-- HR Dashboard -->
+  <rect x="1080" y="820" width="580" height="320" rx="12" ry="12" class="classbox"/>
+  <rect x="1080" y="820" width="580" height="46" rx="12" ry="12" class="header"/>
+  <line x1="1080" y1="866" x2="1660" y2="866" class="divider"/>
+  <line x1="1080" y1="972" x2="1660" y2="972" class="divider"/>
+  <text x="1370" y="848" text-anchor="middle" class="class-name">HRDashboard</text>
+  <text x="1098" y="894" class="member">- applications : List&lt;Application&gt;</text>
+  <text x="1098" y="920" class="member">- totalApplications : int</text>
+  <text x="1098" y="946" class="member">- shortlistedCount : int</text>
+  <text x="1098" y="1020" class="member">+ loadAnalytics() : void</text>
+  <text x="1098" y="1046" class="member">+ shortlistCandidate() : void</text>
+  <text x="1098" y="1072" class="member">+ approveCandidate() : void</text>
+  <text x="1098" y="1098" class="member">+ rejectCandidate() : void</text>
+
+  <!-- Relationships -->
+  <line x1="410" y1="285" x2="620" y2="285" class="assoc"/>
+  <line x1="620" y1="285" x2="620" y2="420" class="assoc"/>
+  <text x="424" y="273" class="mult">1</text>
+  <text x="596" y="408" class="mult">*</text>
+  <text x="472" y="302" class="rel">applies</text>
+
+  <line x1="1250" y1="305" x2="1120" y2="305" class="assoc"/>
+  <line x1="1120" y1="305" x2="1120" y2="420" class="assoc"/>
+  <text x="1232" y="293" class="mult">1</text>
+  <text x="1130" y="408" class="mult">*</text>
+  <text x="1148" y="322" class="rel">receives</text>
+
+  <line x1="240" y1="470" x2="240" y2="540" class="assoc"/>
+  <text x="252" y="486" class="mult">1</text>
+  <text x="252" y="530" class="mult">1</text>
+  <text x="258" y="510" class="rel">has</text>
+
+  <polyline points="410,575 500,575 500,625 1250,625" class="assoc"/>
+  <text x="424" y="563" class="mult">1</text>
+  <text x="1232" y="613" class="mult">*</text>
+  <text x="810" y="612" class="rel">supports matching</text>
+
+  <polyline points="240,750 240,785 320,785 320,820" class="assoc"/>
+  <text x="332" y="808" class="mult">1</text>
+  <text x="288" y="776" class="rel">feeds</text>
+
+  <polyline points="870,620 870,720 1370,720 1370,820" class="assoc"/>
+  <text x="882" y="638" class="mult">1</text>
+  <text x="1382" y="808" class="mult">*</text>
+  <text x="1160" y="736" class="rel">reviews</text>
+
+  <polyline points="870,620 870,760 620,760 620,820" class="assoc"/>
+  <text x="882" y="638" class="mult">1</text>
+  <text x="632" y="808" class="mult">*</text>
+  <text x="648" y="748" class="rel">manages</text>
+
+  <polyline points="1425,430 1425,760 760,760 760,820" class="assoc"/>
+  <text x="1437" y="448" class="mult">1</text>
+  <text x="772" y="808" class="mult">*</text>
+  <text x="1030" y="748" class="rel">administers</text>
+
+  <polyline points="1425,730 1425,790 530,790 530,820" class="assoc"/>
+  <text x="1437" y="748" class="mult">1</text>
+  <text x="542" y="808" class="mult">*</text>
+  <text x="1010" y="778" class="rel">displays</text>
+
+  
+</svg>

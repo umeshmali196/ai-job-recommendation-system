@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1250" viewBox="0 0 1900 1250">
+  <defs>
+    <style>
+      .bg { fill: #eef4fa; }
+      .frame { fill: #fbfdff; stroke: #7b9dbc; stroke-width: 2.8; }
+      .entity { fill: #ffffff; stroke: #6f93b5; stroke-width: 2.2; rx: 6; ry: 6; }
+      .entity-text { font: 700 17px 'Segoe UI', Arial, sans-serif; fill: #17324d; }
+      .diamond { fill: #fff7da; stroke: #caa32f; stroke-width: 2; }
+      .diamond-text { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #8a6200; }
+      .attr { fill: #ffffff; stroke: #6f93b5; stroke-width: 1.8; }
+      .attr-text { font: 600 13px 'Segoe UI', Arial, sans-serif; fill: #17324d; }
+      .line { fill: none; stroke: #64798d; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .title { font: 700 30px 'Segoe UI', Arial, sans-serif; fill: #17324d; }
+      .subtitle { font: 600 16px 'Segoe UI', Arial, sans-serif; fill: #43607a; }
+      .card { font: 700 14px 'Segoe UI', Arial, sans-serif; fill: #17324d; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1900" height="1250" class="bg"/>
+  <rect x="70" y="95" width="1760" height="1110" rx="18" ry="18" class="frame"/>
+
+  <text x="950" y="40" text-anchor="middle" class="title">AI Powered Job Recommendation System</text>
+  <text x="950" y="68" text-anchor="middle" class="subtitle">Entity Relationship Diagram</text>
+
+  <!-- Entities -->
+  <rect x="870" y="170" width="160" height="46" class="entity"/>
+  <text x="950" y="198" text-anchor="middle" class="entity-text">User</text>
+
+  <rect x="220" y="390" width="160" height="46" class="entity"/>
+  <text x="300" y="418" text-anchor="middle" class="entity-text">Profile</text>
+
+  <rect x="1520" y="390" width="160" height="46" class="entity"/>
+  <text x="1600" y="418" text-anchor="middle" class="entity-text">Resume</text>
+
+  <rect x="870" y="390" width="160" height="46" class="entity"/>
+  <text x="950" y="418" text-anchor="middle" class="entity-text">Application</text>
+
+  <rect x="220" y="620" width="160" height="46" class="entity"/>
+  <text x="300" y="648" text-anchor="middle" class="entity-text">Category</text>
+
+  <rect x="870" y="620" width="160" height="46" class="entity"/>
+  <text x="950" y="648" text-anchor="middle" class="entity-text">Job</text>
+
+  <rect x="1520" y="620" width="160" height="46" class="entity"/>
+  <text x="1600" y="648" text-anchor="middle" class="entity-text">Company</text>
+
+  <rect x="870" y="850" width="160" height="46" class="entity"/>
+  <text x="950" y="878" text-anchor="middle" class="entity-text">Interview</text>
+
+  <rect x="1520" y="850" width="160" height="46" class="entity"/>
+  <text x="1600" y="878" text-anchor="middle" class="entity-text">Result</text>
+
+  <rect x="520" y="1040" width="160" height="46" class="entity"/>
+  <text x="600" y="1068" text-anchor="middle" class="entity-text">Dashboard</text>
+
+  <rect x="1220" y="1040" width="160" height="46" class="entity"/>
+  <text x="1300" y="1068" text-anchor="middle" class="entity-text">Analytics</text>
+
+  <!-- Diamonds -->
+  <polygon points="950,250 1010,286 950,322 890,286" class="diamond"/>
+  <text x="950" y="291" text-anchor="middle" class="diamond-text">Apply</text>
+
+  <polygon points="620,290 680,326 620,362 560,326" class="diamond"/>
+  <text x="620" y="331" text-anchor="middle" class="diamond-text">Manage</text>
+
+  <polygon points="1280,290 1340,326 1280,362 1220,326" class="diamond"/>
+  <text x="1280" y="331" text-anchor="middle" class="diamond-text">Upload</text>
+
+  <polygon points="950,490 1010,526 950,562 890,526" class="diamond"/>
+  <text x="950" y="531" text-anchor="middle" class="diamond-text">For</text>
+
+  <polygon points="620,630 680,666 620,702 560,666" class="diamond"/>
+  <text x="620" y="671" text-anchor="middle" class="diamond-text">Belongs</text>
+
+  <polygon points="1280,630 1340,666 1280,702 1220,666" class="diamond"/>
+  <text x="1280" y="671" text-anchor="middle" class="diamond-text">Posted</text>
+
+  <polygon points="620,860 680,896 620,932 560,896" class="diamond"/>
+  <text x="620" y="901" text-anchor="middle" class="diamond-text">Attend</text>
+
+  <polygon points="1280,860 1340,896 1280,932 1220,896" class="diamond"/>
+  <text x="1280" y="901" text-anchor="middle" class="diamond-text">Gets</text>
+
+  <polygon points="950,970 1010,1006 950,1042 890,1006" class="diamond"/>
+  <text x="950" y="1011" text-anchor="middle" class="diamond-text">Tracks</text>
+
+  <!-- Orthogonal connector lines -->
+  <polyline points="950,216 950,250" class="line"/>
+  <polyline points="950,322 950,390" class="line"/>
+  <text x="965" y="238" class="card">1</text>
+  <text x="965" y="368" class="card">N</text>
+
+  <polyline points="870,193 740,193 740,326 680,326" class="line"/>
+  <polyline points="560,326 430,326 430,413 380,413" class="line"/>
+  <text x="790" y="181" class="card">1</text>
+  <text x="392" y="401" class="card">1</text>
+
+  <polyline points="1030,193 1160,193 1160,326 1220,326" class="line"/>
+  <polyline points="1340,326 1470,326 1470,413 1520,413" class="line"/>
+  <text x="1112" y="181" class="card">1</text>
+  <text x="1494" y="401" class="card">N</text>
+
+  <polyline points="950,436 950,490" class="line"/>
+  <polyline points="950,562 950,620" class="line"/>
+  <text x="965" y="472" class="card">N</text>
+  <text x="965" y="605" class="card">1</text>
+
+  <polyline points="380,643 470,643 470,666 560,666" class="line"/>
+  <polyline points="680,666 775,666 775,643 870,643" class="line"/>
+  <text x="392" y="631" class="card">1</text>
+  <text x="840" y="631" class="card">N</text>
+
+  <polyline points="1030,643 1125,643 1125,666 1220,666" class="line"/>
+  <polyline points="1340,666 1430,666 1430,643 1520,643" class="line"/>
+  <text x="1042" y="631" class="card">N</text>
+  <text x="1488" y="631" class="card">1</text>
+
+  <polyline points="870,193 520,193 520,896 560,896" class="line"/>
+  <polyline points="680,896 775,896 775,873 870,873" class="line"/>
+  <text x="534" y="211" class="card">1</text>
+  <text x="840" y="861" class="card">N</text>
+
+  <polyline points="1030,873 1125,873 1125,896 1220,896" class="line"/>
+  <polyline points="1340,896 1430,896 1430,873 1520,873" class="line"/>
+  <text x="1042" y="861" class="card">1</text>
+  <text x="1488" y="861" class="card">1</text>
+
+  <polyline points="950,896 950,970" class="line"/>
+  <polyline points="950,1042 950,1063 1220,1063" class="line"/>
+  <polyline points="890,1006 680,1006 680,1063 680,1063" class="line"/>
+  <polyline points="520,1063 890,1063" class="line"/>
+  <text x="965" y="950" class="card">M</text>
+  <text x="1190" y="1051" class="card">1</text>
+  <text x="700" y="1051" class="card">1</text>
+
+  <!-- Attributes -->
+  <!-- User -->
+  <line x1="950" y1="170" x2="950" y2="138" class="line"/>
+  <ellipse cx="950" cy="118" rx="74" ry="20" class="attr"/>
+  <text x="950" y="123" text-anchor="middle" class="attr-text">user_id</text>
+
+  <line x1="870" y1="186" x2="798" y2="164" class="line"/>
+  <ellipse cx="720" cy="142" rx="84" ry="20" class="attr"/>
+  <text x="720" y="147" text-anchor="middle" class="attr-text">username</text>
+
+  <line x1="1030" y1="186" x2="1102" y2="164" class="line"/>
+  <ellipse cx="1180" cy="142" rx="70" ry="20" class="attr"/>
+  <text x="1180" y="147" text-anchor="middle" class="attr-text">email</text>
+
+  <!-- Profile -->
+  <line x1="300" y1="390" x2="300" y2="360" class="line"/>
+  <ellipse cx="300" cy="338" rx="78" ry="20" class="attr"/>
+  <text x="300" y="343" text-anchor="middle" class="attr-text">profile_id</text>
+
+  <line x1="220" y1="406" x2="152" y2="386" class="line"/>
+  <ellipse cx="90" cy="370" rx="58" ry="20" class="attr"/>
+  <text x="90" y="375" text-anchor="middle" class="attr-text">skills</text>
+
+  <line x1="380" y1="406" x2="454" y2="386" class="line"/>
+  <ellipse cx="534" cy="370" rx="78" ry="20" class="attr"/>
+  <text x="534" y="375" text-anchor="middle" class="attr-text">education</text>
+
+  <!-- Resume -->
+  <line x1="1600" y1="390" x2="1600" y2="360" class="line"/>
+  <ellipse cx="1600" cy="338" rx="78" ry="20" class="attr"/>
+  <text x="1600" y="343" text-anchor="middle" class="attr-text">resume_id</text>
+
+  <line x1="1520" y1="406" x2="1448" y2="386" class="line"/>
+  <ellipse cx="1370" cy="370" rx="56" ry="20" class="attr"/>
+  <text x="1370" y="375" text-anchor="middle" class="attr-text">type</text>
+
+  <line x1="1680" y1="406" x2="1752" y2="386" class="line"/>
+  <ellipse cx="1830" cy="370" rx="66" ry="20" class="attr"/>
+  <text x="1830" y="375" text-anchor="middle" class="attr-text">date</text>
+
+  <!-- Application -->
+  <line x1="950" y1="390" x2="950" y2="358" class="line"/>
+  <ellipse cx="950" cy="338" rx="90" ry="20" class="attr"/>
+  <text x="950" y="343" text-anchor="middle" class="attr-text">application_id</text>
+
+  <line x1="870" y1="406" x2="796" y2="406" class="line"/>
+  <ellipse cx="720" cy="406" rx="58" ry="20" class="attr"/>
+  <text x="720" y="411" text-anchor="middle" class="attr-text">status</text>
+
+  <line x1="1030" y1="406" x2="1106" y2="406" class="line"/>
+  <ellipse cx="1190" cy="406" rx="82" ry="20" class="attr"/>
+  <text x="1190" y="411" text-anchor="middle" class="attr-text">match_score</text>
+
+  <!-- Category -->
+  <line x1="300" y1="620" x2="300" y2="590" class="line"/>
+  <ellipse cx="300" cy="568" rx="82" ry="20" class="attr"/>
+  <text x="300" y="573" text-anchor="middle" class="attr-text">category_id</text>
+
+  <line x1="220" y1="643" x2="150" y2="643" class="line"/>
+  <ellipse cx="84" cy="643" rx="54" ry="20" class="attr"/>
+  <text x="84" y="648" text-anchor="middle" class="attr-text">name</text>
+
+  <!-- Job -->
+  <line x1="950" y1="620" x2="950" y2="590" class="line"/>
+  <ellipse cx="950" cy="568" rx="62" ry="20" class="attr"/>
+  <text x="950" y="573" text-anchor="middle" class="attr-text">job_id</text>
+
+  <line x1="870" y1="643" x2="792" y2="643" class="line"/>
+  <ellipse cx="718" cy="643" rx="52" ry="20" class="attr"/>
+  <text x="718" y="648" text-anchor="middle" class="attr-text">title</text>
+
+  <line x1="1030" y1="643" x2="1108" y2="643" class="line"/>
+  <ellipse cx="1188" cy="643" rx="60" ry="20" class="attr"/>
+  <text x="1188" y="648" text-anchor="middle" class="attr-text">salary</text>
+
+  <!-- Company -->
+  <line x1="1600" y1="620" x2="1600" y2="590" class="line"/>
+  <ellipse cx="1600" cy="568" rx="82" ry="20" class="attr"/>
+  <text x="1600" y="573" text-anchor="middle" class="attr-text">company_id</text>
+
+  <line x1="1520" y1="643" x2="1448" y2="643" class="line"/>
+  <ellipse cx="1370" cy="643" rx="54" ry="20" class="attr"/>
+  <text x="1370" y="648" text-anchor="middle" class="attr-text">name</text>
+
+  <line x1="1680" y1="643" x2="1752" y2="643" class="line"/>
+  <ellipse cx="1830" cy="643" rx="66" ry="20" class="attr"/>
+  <text x="1830" y="648" text-anchor="middle" class="attr-text">website</text>
+
+  <!-- Interview -->
+  <line x1="950" y1="850" x2="950" y2="820" class="line"/>
+  <ellipse cx="950" cy="798" rx="82" ry="20" class="attr"/>
+  <text x="950" y="803" text-anchor="middle" class="attr-text">interview_id</text>
+
+  <line x1="870" y1="873" x2="794" y2="873" class="line"/>
+  <ellipse cx="716" cy="873" rx="54" ry="20" class="attr"/>
+  <text x="716" y="878" text-anchor="middle" class="attr-text">mode</text>
+
+  <line x1="1030" y1="873" x2="1106" y2="873" class="line"/>
+  <ellipse cx="1190" cy="873" rx="66" ry="20" class="attr"/>
+  <text x="1190" y="878" text-anchor="middle" class="attr-text">schedule</text>
+
+  <!-- Result -->
+  <line x1="1600" y1="850" x2="1600" y2="820" class="line"/>
+  <ellipse cx="1600" cy="798" rx="66" ry="20" class="attr"/>
+  <text x="1600" y="803" text-anchor="middle" class="attr-text">result_id</text>
+
+  <line x1="1520" y1="873" x2="1448" y2="873" class="line"/>
+  <ellipse cx="1370" cy="873" rx="56" ry="20" class="attr"/>
+  <text x="1370" y="878" text-anchor="middle" class="attr-text">score</text>
+
+  <line x1="1680" y1="873" x2="1752" y2="873" class="line"/>
+  <ellipse cx="1830" cy="873" rx="58" ry="20" class="attr"/>
+  <text x="1830" y="878" text-anchor="middle" class="attr-text">status</text>
+
+  <!-- Dashboard -->
+  <line x1="600" y1="1040" x2="600" y2="1010" class="line"/>
+  <ellipse cx="600" cy="988" rx="82" ry="20" class="attr"/>
+  <text x="600" y="993" text-anchor="middle" class="attr-text">dashboard_id</text>
+
+  <line x1="520" y1="1063" x2="448" y2="1063" class="line"/>
+  <ellipse cx="372" cy="1063" rx="72" ry="20" class="attr"/>
+  <text x="372" y="1068" text-anchor="middle" class="attr-text">total_users</text>
+
+  <!-- Analytics -->
+  <line x1="1300" y1="1040" x2="1300" y2="1010" class="line"/>
+  <ellipse cx="1300" cy="988" rx="76" ry="20" class="attr"/>
+  <text x="1300" y="993" text-anchor="middle" class="attr-text">analytics_id</text>
+
+  <line x1="1220" y1="1063" x2="1146" y2="1063" class="line"/>
+  <ellipse cx="1066" cy="1063" rx="62" ry="20" class="attr"/>
+  <text x="1066" y="1068" text-anchor="middle" class="attr-text">accuracy</text>
+
+  <line x1="1380" y1="1063" x2="1454" y2="1063" class="line"/>
+  <ellipse cx="1534" cy="1063" rx="70" ry="20" class="attr"/>
+  <text x="1534" y="1068" text-anchor="middle" class="attr-text">click_rate</text>
+</svg>

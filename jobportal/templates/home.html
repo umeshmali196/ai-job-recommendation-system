@@ -1,0 +1,888 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+    .home-page {
+        --ink: #111827;
+        --ink-soft: #4b5563;
+        --ink-muted: #6b7280;
+        --line: #e5e7eb;
+        --surface: #ffffff;
+        --surface-soft: #f7fafc;
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --teal: #0f766e;
+        --amber: #b45309;
+        --rose: #be123c;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        margin-right: calc(50% - 50vw);
+        margin-top: -1rem;
+        overflow: hidden;
+        background: #ffffff;
+        color: var(--ink);
+        font-family: "Inter", "Segoe UI", sans-serif;
+    }
+
+    .home-page,
+    .home-page * {
+        box-sizing: border-box;
+    }
+
+    .home-page p {
+        color: inherit !important;
+    }
+
+    .home-shell {
+        width: min(1160px, calc(100% - 2rem));
+        margin: 0 auto;
+    }
+
+    .home-section {
+        padding: 5rem 0;
+    }
+
+    .section-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.9rem;
+        color: var(--primary-dark);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .section-title {
+        max-width: 760px;
+        margin: 0;
+        color: var(--ink);
+        font-size: clamp(2rem, 3vw, 3rem);
+        font-weight: 800;
+        line-height: 1.08;
+    }
+
+    .section-copy {
+        max-width: 720px;
+        margin: 1rem 0 0;
+        color: var(--ink-soft) !important;
+        font-size: 1rem;
+        line-height: 1.75;
+    }
+
+    .hero-section {
+        position: relative;
+        padding: 6.5rem 0 4.6rem;
+        background:
+            linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.84) 48%, rgba(255, 255, 255, 0.48) 100%),
+            url("https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
+    }
+
+    .hero-section::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: var(--line);
+    }
+
+    .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+        gap: 3rem;
+        align-items: center;
+    }
+
+    .hero-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin-bottom: 1.35rem;
+        padding: 0.55rem 0.8rem;
+        border: 1px solid rgba(37, 99, 235, 0.18);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--primary-dark);
+        font-size: 0.84rem;
+        font-weight: 800;
+    }
+
+    .hero-title {
+        max-width: 720px;
+        margin: 0;
+        color: var(--ink);
+        font-size: clamp(2.65rem, 5vw, 5.4rem);
+        font-weight: 800;
+        line-height: 0.98;
+    }
+
+    .hero-title span {
+        color: var(--primary-dark);
+    }
+
+    .hero-copy {
+        max-width: 650px;
+        margin: 1.35rem 0 0;
+        color: var(--ink-soft) !important;
+        font-size: 1.08rem;
+        line-height: 1.75;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-top: 1.8rem;
+    }
+
+    .home-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        min-height: 48px;
+        padding: 0.85rem 1.15rem;
+        border-radius: 10px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .home-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .home-btn-primary {
+        border: 1px solid var(--primary);
+        background: var(--primary);
+        color: #ffffff !important;
+        box-shadow: 0 16px 30px rgba(37, 99, 235, 0.2);
+    }
+
+    .home-btn-secondary {
+        border: 1px solid var(--line);
+        background: #ffffff;
+        color: var(--ink) !important;
+    }
+
+    .hero-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        max-width: 620px;
+        margin-top: 2rem;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--line);
+    }
+
+    .hero-metric {
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.92);
+    }
+
+    .hero-metric strong {
+        display: block;
+        color: var(--ink);
+        font-size: 1.25rem;
+        font-weight: 800;
+    }
+
+    .hero-metric span {
+        display: block;
+        margin-top: 0.25rem;
+        color: var(--ink-muted);
+        font-size: 0.84rem;
+        font-weight: 600;
+    }
+
+    .intelligence-panel {
+        border: 1px solid rgba(17, 24, 39, 0.1);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 26px 70px rgba(17, 24, 39, 0.16);
+        overflow: hidden;
+    }
+
+    .panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 1.1rem;
+        border-bottom: 1px solid var(--line);
+        background: #f9fafb;
+    }
+
+    .panel-header h2 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 1rem;
+        font-weight: 800;
+    }
+
+    .panel-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: var(--teal);
+        font-size: 0.78rem;
+        font-weight: 800;
+    }
+
+    .panel-body {
+        padding: 1.1rem;
+    }
+
+    .match-row {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 1rem;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .match-row:first-child {
+        padding-top: 0;
+    }
+
+    .match-row:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .match-icon {
+        width: 46px;
+        height: 46px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: #eff6ff;
+        color: var(--primary-dark);
+    }
+
+    .match-row h3 {
+        margin: 0 0 0.2rem;
+        color: var(--ink);
+        font-size: 0.98rem;
+        font-weight: 800;
+    }
+
+    .match-row p {
+        margin: 0;
+        color: var(--ink-muted) !important;
+        font-size: 0.86rem;
+        line-height: 1.45;
+    }
+
+    .match-score {
+        min-width: 58px;
+        text-align: right;
+        color: var(--primary-dark);
+        font-size: 1.2rem;
+        font-weight: 800;
+    }
+
+    .signal-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .signal-card {
+        min-height: 100%;
+        padding: 1.5rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+    }
+
+    .signal-card i {
+        color: var(--primary-dark);
+        font-size: 1.35rem;
+        margin-bottom: 1.1rem;
+    }
+
+    .signal-card h3 {
+        margin: 0 0 0.65rem;
+        color: var(--ink);
+        font-size: 1.08rem;
+        font-weight: 800;
+    }
+
+    .signal-card p {
+        margin: 0;
+        color: var(--ink-soft) !important;
+        line-height: 1.7;
+    }
+
+    .workflow-section {
+        background: var(--surface-soft);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .workflow-layout {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 3rem;
+        align-items: start;
+    }
+
+    .workflow-list {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .workflow-item {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1rem;
+        padding: 1.25rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+    }
+
+    .workflow-number {
+        width: 38px;
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: var(--ink);
+        color: #ffffff;
+        font-weight: 800;
+    }
+
+    .workflow-item h3 {
+        margin: 0 0 0.35rem;
+        color: var(--ink);
+        font-size: 1rem;
+        font-weight: 800;
+    }
+
+    .workflow-item p {
+        margin: 0;
+        color: var(--ink-soft) !important;
+        line-height: 1.6;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 2.2rem;
+    }
+
+    .stat-card {
+        padding: 1.35rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+    }
+
+    .stat-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        margin-bottom: 1rem;
+        border-radius: 10px;
+        background: #f3f4f6;
+        color: var(--ink);
+    }
+
+    .stat-number {
+        color: var(--ink);
+        font-size: clamp(1.8rem, 3vw, 2.45rem);
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    .stat-label {
+        margin: 0.45rem 0 0;
+        color: var(--ink-muted) !important;
+        font-size: 0.92rem;
+        font-weight: 700;
+    }
+
+    .category-band {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-top: 2.2rem;
+    }
+
+    .category-pill {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.9rem 1rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+        color: var(--ink);
+        font-weight: 800;
+    }
+
+    .category-pill i {
+        color: var(--primary-dark);
+    }
+
+    .cta-section {
+        padding: 0 0 5rem;
+        background: #ffffff;
+    }
+
+    .cta-panel {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 2rem;
+        align-items: center;
+        padding: 2.25rem;
+        border-radius: 12px;
+        background: #111827;
+        color: #ffffff;
+    }
+
+    .cta-panel h2 {
+        margin: 0;
+        color: #ffffff;
+        font-size: clamp(1.8rem, 3vw, 2.55rem);
+        font-weight: 800;
+        line-height: 1.1;
+    }
+
+    .cta-panel p {
+        max-width: 720px;
+        margin: 0.8rem 0 0;
+        color: rgba(255, 255, 255, 0.78) !important;
+        line-height: 1.7;
+    }
+
+    .cta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        justify-content: flex-end;
+    }
+
+    .home-btn-light {
+        border: 1px solid #ffffff;
+        background: #ffffff;
+        color: var(--ink) !important;
+    }
+
+    .home-btn-outline {
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        background: transparent;
+        color: #ffffff !important;
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @media (max-width: 991.98px) {
+        .hero-grid,
+        .workflow-layout,
+        .cta-panel {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-section {
+            padding-top: 5rem;
+        }
+
+        .signal-grid,
+        .stats-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .category-band {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .cta-actions {
+            justify-content: flex-start;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .home-page {
+            margin-top: -0.5rem;
+        }
+
+        .home-section {
+            padding: 3.6rem 0;
+        }
+
+        .hero-section {
+            padding: 4.3rem 0 3.2rem;
+        }
+
+        .hero-actions,
+        .cta-actions {
+            flex-direction: column;
+        }
+
+        .home-btn {
+            width: 100%;
+        }
+
+        .hero-metrics,
+        .signal-grid,
+        .stats-grid,
+        .category-band {
+            grid-template-columns: 1fr;
+        }
+
+        .match-row {
+            grid-template-columns: 1fr;
+            text-align: left;
+        }
+
+        .match-score {
+            text-align: left;
+        }
+
+        .cta-panel {
+            padding: 1.5rem;
+        }
+    }
+</style>
+
+<div class="home-page">
+    <section class="hero-section">
+        <div class="home-shell">
+            <div class="hero-grid">
+                <div class="reveal">
+                    <div class="hero-kicker">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        AI career matching platform
+                    </div>
+                    <h1 class="hero-title">Find the right job with <span>smarter profile matching.</span></h1>
+                    <p class="hero-copy">
+                        AI Job Recommender analyzes skills, resume details, preferences, and application signals to connect
+                        candidates with roles that fit their career direction.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="{% url 'job_list' %}" class="home-btn home-btn-primary" onclick="checkLogin(event)">
+                            <i class="fa-solid fa-briefcase"></i>
+                            Explore Jobs
+                        </a>
+                        <a href="{% if user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'register' %}{% endif %}" class="home-btn home-btn-secondary">
+                            <i class="fa-solid fa-file-arrow-up"></i>
+                            Build Profile
+                        </a>
+                    </div>
+                    <div class="hero-metrics">
+                        <div class="hero-metric">
+                            <strong>AI ranked</strong>
+                            <span>Job recommendations</span>
+                        </div>
+                        <div class="hero-metric">
+                            <strong>Resume led</strong>
+                            <span>Skill analysis</span>
+                        </div>
+                        <div class="hero-metric">
+                            <strong>HR ready</strong>
+                            <span>Application workflow</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="intelligence-panel reveal" aria-label="Job matching preview">
+                    <div class="panel-header">
+                        <h2>Recommendation Preview</h2>
+                        <span class="panel-status">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Live fit score
+                        </span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="match-row">
+                            <div class="match-icon">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <div>
+                                <h3>Software Developer</h3>
+                                <p>Strong match from Python, Django, database, and problem-solving signals.</p>
+                            </div>
+                            <div class="match-score">94%</div>
+                        </div>
+                        <div class="match-row">
+                            <div class="match-icon">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <div>
+                                <h3>Data Analyst</h3>
+                                <p>Good fit from analytical skills, SQL exposure, and reporting experience.</p>
+                            </div>
+                            <div class="match-score">88%</div>
+                        </div>
+                        <div class="match-row">
+                            <div class="match-icon">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <div>
+                                <h3>Verified Interview Flow</h3>
+                                <p>Identity checks and interview status help recruiters review applications confidently.</p>
+                            </div>
+                            <div class="match-score">Ready</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-section">
+        <div class="home-shell">
+            <span class="section-kicker">
+                <i class="fa-solid fa-layer-group"></i>
+                Core Features
+            </span>
+            <h2 class="section-title">A professional workflow for candidates and recruiters.</h2>
+            <p class="section-copy">
+                The platform keeps job discovery, resume intelligence, applications, saved jobs, and HR review in one connected experience.
+            </p>
+
+            <div class="signal-grid mt-4">
+                <div class="signal-card reveal">
+                    <i class="fa-solid fa-robot"></i>
+                    <h3>AI Job Recommendations</h3>
+                    <p>Suggests relevant openings based on skills, experience, preferences, and profile strength.</p>
+                </div>
+                <div class="signal-card reveal">
+                    <i class="fa-solid fa-file-magnifying-glass"></i>
+                    <h3>Resume Intelligence</h3>
+                    <p>Extracts resume signals to understand strengths, gaps, and suitable career paths.</p>
+                </div>
+                <div class="signal-card reveal">
+                    <i class="fa-solid fa-list-check"></i>
+                    <h3>Application Tracking</h3>
+                    <p>Helps candidates and HR teams follow application progress with clearer status visibility.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="workflow-section home-section">
+        <div class="home-shell">
+            <div class="workflow-layout">
+                <div class="reveal">
+                    <span class="section-kicker">
+                        <i class="fa-solid fa-route"></i>
+                        How It Works
+                    </span>
+                    <h2 class="section-title">Simple steps from profile setup to interview.</h2>
+                    <p class="section-copy">
+                        Designed to reduce manual searching and help users focus on jobs where they have a stronger fit.
+                    </p>
+                </div>
+
+                <div class="workflow-list">
+                    <div class="workflow-item reveal">
+                        <div class="workflow-number">01</div>
+                        <div>
+                            <h3>Create your profile</h3>
+                            <p>Register and add basic career details, preferences, skills, and profile information.</p>
+                        </div>
+                    </div>
+                    <div class="workflow-item reveal">
+                        <div class="workflow-number">02</div>
+                        <div>
+                            <h3>Upload your resume</h3>
+                            <p>The system reads important skill and experience signals for better recommendations.</p>
+                        </div>
+                    </div>
+                    <div class="workflow-item reveal">
+                        <div class="workflow-number">03</div>
+                        <div>
+                            <h3>Review matched jobs</h3>
+                            <p>Browse ranked roles, save opportunities, and apply to jobs that match your profile.</p>
+                        </div>
+                    </div>
+                    <div class="workflow-item reveal">
+                        <div class="workflow-number">04</div>
+                        <div>
+                            <h3>Track interviews</h3>
+                            <p>Follow application progress and complete interview flows with better transparency.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card reveal">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <div class="stat-number" data-counter data-target="{{ total_jobs|default:'1200' }}">0</div>
+                    <p class="stat-label">Total Jobs</p>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <div class="stat-number" data-counter data-target="{{ companies_count|default:'180' }}">0</div>
+                    <p class="stat-label">Companies</p>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="stat-number" data-counter data-target="{{ candidates_count|default:'3200' }}">0</div>
+                    <p class="stat-label">Candidates</p>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-handshake-angle"></i>
+                    </div>
+                    <div class="stat-number" data-counter data-target="{{ placements_count|default:'940' }}">0</div>
+                    <p class="stat-label">Placements</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-section">
+        <div class="home-shell">
+            <span class="section-kicker">
+                <i class="fa-solid fa-compass"></i>
+                Career Coverage
+            </span>
+            <h2 class="section-title">Built to support multiple job categories.</h2>
+            <p class="section-copy">
+                The interface presents job discovery in a clean, professional way while the backend continues to power matching, applications, and HR review.
+            </p>
+            <div class="category-band">
+                <div class="category-pill"><i class="fa-solid fa-laptop-code"></i> Technology</div>
+                <div class="category-pill"><i class="fa-solid fa-chart-simple"></i> Analytics</div>
+                <div class="category-pill"><i class="fa-solid fa-palette"></i> Design</div>
+                <div class="category-pill"><i class="fa-solid fa-bullhorn"></i> Marketing</div>
+                <div class="category-pill"><i class="fa-solid fa-people-group"></i> HR Roles</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="home-shell">
+            <div class="cta-panel reveal">
+                <div>
+                    <h2>Start with your profile and discover better-fit jobs.</h2>
+                    <p>
+                        Upload your resume, explore recommended roles, save opportunities, and manage your career journey from one dashboard.
+                    </p>
+                </div>
+                <div class="cta-actions">
+                    <a href="{% url 'register' %}" class="home-btn home-btn-light">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Register
+                    </a>
+                    <a href="{% url 'job_list' %}" class="home-btn home-btn-outline" onclick="checkLogin(event)">
+                        <i class="fa-solid fa-briefcase"></i>
+                        Explore Jobs
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    function checkLogin(event) {
+        const isAuthenticated = "{{ request.user.is_authenticated }}";
+
+        if (isAuthenticated === "False") {
+            event.preventDefault();
+            alert("Login Required\n\nPlease login to explore job opportunities.");
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const counters = document.querySelectorAll("[data-counter]");
+        const revealElements = document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window && revealElements.length) {
+            const revealObserver = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.16 });
+
+            revealElements.forEach(function (element) {
+                revealObserver.observe(element);
+            });
+        } else {
+            revealElements.forEach(function (element) {
+                element.classList.add("is-visible");
+            });
+        }
+
+        if (!counters.length || !("IntersectionObserver" in window)) {
+            counters.forEach(function (counter) {
+                counter.textContent = counter.getAttribute("data-target");
+            });
+            return;
+        }
+
+        const animateCounter = function (counter) {
+            const target = parseInt(counter.getAttribute("data-target"), 10) || 0;
+            const duration = 1200;
+            const startTime = performance.now();
+
+            const step = function (now) {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const current = Math.floor(progress * target);
+                counter.textContent = current.toLocaleString();
+
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    counter.textContent = target.toLocaleString();
+                }
+            };
+
+            window.requestAnimationFrame(step);
+        };
+
+        const counterObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.35 });
+
+        counters.forEach(function (counter) {
+            counterObserver.observe(counter);
+        });
+    });
+</script>
+{% endblock %}

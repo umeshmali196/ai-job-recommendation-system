@@ -1,0 +1,471 @@
+<style>
+    .jobs-card-grid .job-card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid rgba(203, 213, 225, 0.9);
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .jobs-card-grid .job-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(37, 99, 235, 0.35);
+        box-shadow: 0 22px 44px rgba(15, 23, 42, 0.12);
+    }
+
+    .jobs-card-grid .job-card-header {
+        padding: 1.25rem 1.25rem 1rem;
+        border-bottom: 1px solid #eef2f7;
+        background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    }
+
+    .jobs-card-grid .job-card-topbar {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .jobs-card-grid .job-card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+    }
+
+    .jobs-card-grid .job-pill,
+    .jobs-card-grid .job-badge-recommended {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        min-height: 28px;
+        padding: 0.35rem 0.6rem;
+        border-radius: 999px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-size: 0.76rem;
+        font-weight: 800;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    .jobs-card-grid .job-pill-soft {
+        background: #ecfdf5;
+        color: #047857;
+    }
+
+    .jobs-card-grid .job-pill-muted {
+        background: #f1f5f9;
+        color: #475569;
+    }
+
+    .jobs-card-grid .job-badge-recommended {
+        background: #fff7ed;
+        color: #c2410c;
+    }
+
+    .jobs-card-grid .company-strip {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+    }
+
+    .jobs-card-grid .company-avatar {
+        width: 52px;
+        height: 52px;
+        flex: 0 0 52px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #2563eb, #0891b2);
+        color: #ffffff;
+        font-size: 1.2rem;
+        font-weight: 800;
+        box-shadow: 0 12px 24px rgba(37, 99, 235, 0.18);
+    }
+
+    .jobs-card-grid .job-title {
+        margin: 0 0 0.3rem;
+        color: #0f172a;
+        font-size: 1.18rem;
+        font-weight: 800;
+        line-height: 1.25;
+    }
+
+    .jobs-card-grid .company-name {
+        margin: 0;
+        color: #475569 !important;
+        font-size: 0.95rem;
+        font-weight: 700;
+    }
+
+    .jobs-card-grid .match-panel {
+        margin-top: 1rem;
+        padding: 0.85rem;
+        border: 1px solid #dbeafe;
+        border-radius: 14px;
+        background: #f8fbff;
+    }
+
+    .jobs-card-grid .match-score {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.6rem;
+    }
+
+    .jobs-card-grid .match-label {
+        color: #475569;
+        font-size: 0.84rem;
+        font-weight: 700;
+    }
+
+    .jobs-card-grid .match-score strong {
+        color: #0f172a;
+        font-size: 1rem;
+    }
+
+    .jobs-card-grid .match-caption {
+        color: #2563eb;
+        font-size: 0.82rem;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .jobs-card-grid .progress {
+        overflow: hidden;
+        height: 8px !important;
+        border-radius: 999px;
+        background: #e5e7eb;
+    }
+
+    .jobs-card-grid .job-card-body {
+        flex: 1;
+        padding: 1.15rem 1.25rem;
+    }
+
+    .jobs-card-grid .job-summary {
+        min-height: 4.6rem;
+        margin: 0 0 1rem;
+        color: #475569 !important;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .jobs-card-grid .job-insight-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 0.9rem;
+    }
+
+    .jobs-card-grid .job-insight,
+    .jobs-card-grid .job-detail {
+        display: flex;
+        gap: 0.65rem;
+        min-width: 0;
+    }
+
+    .jobs-card-grid .detail-icon {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: #f1f5f9;
+        color: #0f172a;
+    }
+
+    .jobs-card-grid .detail-content {
+        min-width: 0;
+    }
+
+    .jobs-card-grid .detail-label {
+        color: #64748b;
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .jobs-card-grid .detail-value {
+        margin-top: 0.15rem;
+        color: #0f172a;
+        font-size: 0.92rem;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    .jobs-card-grid .job-location-link {
+        color: #2563eb;
+        text-decoration: none;
+    }
+
+    .jobs-card-grid .job-location-link:hover {
+        text-decoration: underline;
+    }
+
+    .jobs-card-grid .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-top: 0.45rem;
+    }
+
+    .jobs-card-grid .skill-badge {
+        display: inline-flex;
+        align-items: center;
+        max-width: 100%;
+        padding: 0.34rem 0.58rem;
+        border-radius: 999px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        color: #334155;
+        font-size: 0.78rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .jobs-card-grid .job-card-footer {
+        padding: 0 1.25rem 1.25rem;
+    }
+
+    .jobs-card-grid .job-card-actions {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 0.65rem;
+        align-items: stretch;
+        padding-top: 1rem;
+        border-top: 1px solid #eef2f7;
+    }
+
+    .jobs-card-grid .save-job-form {
+        display: flex;
+    }
+
+    .jobs-card-grid .save-job-btn,
+    .jobs-card-grid .quick-action-btn,
+    .jobs-card-grid .view-details-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-height: 42px;
+        width: 100%;
+        border-radius: 10px;
+        font-size: 0.88rem;
+        font-weight: 800;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .jobs-card-grid .view-details-btn {
+        border: 1px solid #2563eb;
+        background: #2563eb;
+        color: #ffffff;
+    }
+
+    .jobs-card-grid .view-details-btn:hover {
+        color: #ffffff;
+        background: #1d4ed8;
+    }
+
+    .jobs-card-grid .save-job-btn.saved {
+        border-color: #2563eb;
+        color: #2563eb;
+        background: #eff6ff;
+    }
+
+    .jobs-card-grid .no-jobs {
+        padding: 2.5rem 1.5rem;
+        border: 1px dashed #cbd5e1;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.85);
+        color: #64748b;
+        text-align: center;
+    }
+
+    @media (max-width: 575.98px) {
+        .jobs-card-grid .job-card-topbar,
+        .jobs-card-grid .match-score {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .jobs-card-grid .job-insight-grid,
+        .jobs-card-grid .job-card-actions {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="row g-4 jobs-card-grid">
+    {% if jobs %}
+        {% for job in jobs %}
+            <div class="col-12 col-md-6 col-xl-4">
+                <article class="job-card">
+                    <div class="job-card-header">
+                        <div class="job-card-topbar">
+                            <div class="job-card-meta">
+                                <span class="job-pill">
+                                    <i class="fas fa-briefcase"></i>
+                                    {{ job.job_type }}
+                                </span>
+                                <span class="job-pill job-pill-soft">
+                                    <i class="fas fa-video"></i>
+                                    {{ job.get_interview_type_display }}
+                                </span>
+                                {% if job.created_at %}
+                                    <span class="job-pill job-pill-muted">
+                                        <i class="fas fa-clock"></i>
+                                        {{ job.created_at|timesince }} ago
+                                    </span>
+                                {% endif %}
+                            </div>
+
+                            {% if job.match_percentage >= 70 %}
+                                <span class="job-badge-recommended">
+                                    <i class="fas fa-star"></i>
+                                    Top Match
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <div class="company-strip">
+                            <div class="company-avatar">
+                                {{ job.company|slice:":1"|upper }}
+                            </div>
+                            <div class="company-block">
+                                <h5 class="job-title">{{ job.title }}</h5>
+                                <p class="company-name">
+                                    <i class="fas fa-building me-2"></i>{{ job.company }}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="match-panel">
+                            <div class="match-score">
+                                <div>
+                                    <span class="match-label">AI match score</span>
+                                    <strong>{{ job.match_percentage|floatformat:0 }}%</strong>
+                                </div>
+                                <span class="match-caption">
+                                    {% if job.match_percentage >= 70 %}
+                                        Strong fit
+                                    {% elif job.match_percentage >= 40 %}
+                                        Moderate fit
+                                    {% else %}
+                                        Entry fit
+                                    {% endif %}
+                                </span>
+                            </div>
+
+                            {% if request.user.is_authenticated %}
+                                <div class="progress" style="height: 10px;">
+                                    <div class="progress-bar
+                                        {% if job.match_percentage >= 70 %}
+                                            bg-success
+                                        {% elif job.match_percentage >= 40 %}
+                                            bg-warning
+                                        {% else %}
+                                            bg-danger
+                                        {% endif %}"
+                                        style="width: {{ job.match_percentage }}%">
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="job-card-body">
+                        <p class="job-summary">
+                            {{ job.description|truncatechars:125 }}
+                        </p>
+
+                        <div class="job-insight-grid">
+                            <div class="job-insight">
+                                <span class="detail-icon"><i class="fas fa-location-dot"></i></span>
+                                <div class="detail-content">
+                                    <div class="detail-label">Location</div>
+                                    <div class="detail-value">
+                                        <a href="#"
+                                           class="job-location-link"
+                                           onclick="openLocationPopup('{{ job.company|escapejs }}', '{{ job.location|escapejs }}'); return false;">
+                                            {{ job.location }}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="job-insight">
+                                <span class="detail-icon"><i class="fas fa-chart-simple"></i></span>
+                                <div class="detail-content">
+                                    <div class="detail-label">Experience</div>
+                                    <div class="detail-value">{{ job.experience_required|default:"Open to suitable candidates" }}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="job-detail">
+                            <span class="detail-icon"><i class="fas fa-code"></i></span>
+                            <div class="detail-content">
+                                <div class="detail-label">Required Skills</div>
+                                <div class="skills-list">
+                                    {% for skill in job.get_skills_list %}
+                                        <span class="skill-badge">{{ skill }}</span>
+                                    {% empty %}
+                                        <span class="text-muted small">No skills listed</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="job-card-footer">
+                        <div class="job-card-actions">
+                            <form method="POST" action="{% url 'toggle_save_job' job.id %}" class="save-job-form">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                <button
+                                    type="submit"
+                                    class="btn btn-outline-secondary save-job-btn{% if job.is_saved %} saved{% endif %}">
+                                    <i class="{% if job.is_saved %}fas{% else %}far{% endif %} fa-bookmark"></i>
+                                    {% if job.is_saved %}Saved Job{% else %}Save Job{% endif %}
+                                </button>
+                            </form>
+
+                            <button
+                                type="button"
+                                class="btn btn-outline-primary quick-action-btn"
+                                onclick="openLocationPopup('{{ job.company|escapejs }}', '{{ job.location|escapejs }}');">
+                                <i class="fas fa-map-location-dot"></i>
+                                Map
+                            </button>
+
+                            <a href="{% url 'job_detail' job.id %}" class="view-details-btn">
+                                View Details
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12">
+            <div class="no-jobs">
+                <i class="fas fa-briefcase mb-3" style="font-size: 2.5rem;"></i>
+                <p class="mb-2 fw-semibold">No jobs match your current filters.</p>
+                <p class="mb-0">Try a different keyword, location, or job type to see more opportunities.</p>
+            </div>
+        </div>
+    {% endif %}
+</div>

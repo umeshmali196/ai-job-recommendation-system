@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1380" viewBox="0 0 2000 1380">
+  <defs>
+    <style>
+      .bg { fill: #eef4fa; }
+      .frame { fill: #fbfdff; stroke: #7b9dbc; stroke-width: 2.6; }
+      .section { fill: #f7fbff; stroke: #a8bfd4; stroke-width: 1.8; }
+      .section-title { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #17324d; }
+      .title { font: 700 30px 'Segoe UI', Arial, sans-serif; fill: #17324d; }
+      .subtitle { font: 600 16px 'Segoe UI', Arial, sans-serif; fill: #43607a; }
+      .page { fill: #ffffff; stroke: #6f93b5; stroke-width: 2.1; }
+      .root { fill: #f3f8fc; stroke: #6f93b5; stroke-width: 2.4; }
+      .label { font: 700 15px 'Segoe UI', Arial, sans-serif; fill: #17324d; }
+      .path { font: 600 12px 'Consolas', 'Courier New', monospace; fill: #43607a; }
+      .line { stroke: #64798d; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .note-box { fill: #fff7da; stroke: #caa32f; stroke-width: 1.4; }
+      .note { font: 600 13px 'Segoe UI', Arial, sans-serif; fill: #8a6200; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="2000" height="1380" class="bg"/>
+  <rect x="50" y="40" width="1900" height="1290" rx="18" ry="18" class="frame"/>
+
+  <text x="1000" y="82" text-anchor="middle" class="title">AI Powered Job Recommendation System</text>
+  <text x="1000" y="112" text-anchor="middle" class="subtitle">Website Map Diagram</text>
+
+  <!-- Root -->
+  <rect x="835" y="145" width="330" height="72" rx="14" ry="14" class="root"/>
+  <text x="1000" y="176" text-anchor="middle" class="label">Home Page</text>
+  <text x="1000" y="198" text-anchor="middle" class="path">/</text>
+
+  <line x1="1000" y1="217" x2="1000" y2="260" class="line"/>
+  <line x1="220" y1="260" x2="1780" y2="260" class="line"/>
+
+  <!-- top connectors -->
+  <line x1="340" y1="260" x2="340" y2="300" class="line"/>
+  <line x1="760" y1="260" x2="760" y2="300" class="line"/>
+  <line x1="1180" y1="260" x2="1180" y2="300" class="line"/>
+  <line x1="1600" y1="260" x2="1600" y2="300" class="line"/>
+
+  <!-- Sections -->
+  <rect x="90" y="300" width="500" height="940" rx="16" ry="16" class="section"/>
+  <text x="340" y="338" text-anchor="middle" class="section-title">Public And Authentication</text>
+
+  <rect x="620" y="300" width="500" height="940" rx="16" ry="16" class="section"/>
+  <text x="870" y="338" text-anchor="middle" class="section-title">Jobs And Candidate Area</text>
+
+  <rect x="1150" y="300" width="430" height="940" rx="16" ry="16" class="section"/>
+  <text x="1365" y="338" text-anchor="middle" class="section-title">Admin And HR Area</text>
+
+  <rect x="1610" y="300" width="270" height="940" rx="16" ry="16" class="section"/>
+  <text x="1745" y="338" text-anchor="middle" class="section-title">External Auth</text>
+
+  <!-- Public/Auth Pages -->
+  <rect x="150" y="380" width="380" height="64" rx="12" ry="12" class="page"/>
+  <text x="340" y="408" text-anchor="middle" class="label">Register Page</text>
+  <text x="340" y="430" text-anchor="middle" class="path">/register/register/ or /users/register/</text>
+
+  <rect x="150" y="490" width="380" height="64" rx="12" ry="12" class="page"/>
+  <text x="340" y="518" text-anchor="middle" class="label">Login Page</text>
+  <text x="340" y="540" text-anchor="middle" class="path">/login/</text>
+
+  <rect x="150" y="600" width="380" height="64" rx="12" ry="12" class="page"/>
+  <text x="340" y="628" text-anchor="middle" class="label">Logout Action</text>
+  <text x="340" y="650" text-anchor="middle" class="path">/logout/</text>
+
+  <rect x="150" y="710" width="380" height="64" rx="12" ry="12" class="page"/>
+  <text x="340" y="738" text-anchor="middle" class="label">Landing / Portal Entry</text>
+  <text x="340" y="760" text-anchor="middle" class="path">home.html</text>
+
+  <!-- Candidate + Jobs -->
+  <rect x="680" y="380" width="380" height="64" rx="12" ry="12" class="page"/>
+  <text x="870" y="408" text-anchor="middle" class="label">Job Listing Page</text>
+  <text x="870" y="430" text-anchor="middle" class="path">/jobs/</text>
+
+  <rect x="680" y="490" width="380" height="64" rx="12" ry="12" class="page"/>
+  <text x="870" y="518" text-anchor="middle" class="label">Category Jobs Page</text>
+  <text x="870" y="540" text-anchor="middle" class="path">/jobs/category/&lt;slug&gt;/</text>
+
+  <rect x="680" y="600" width="380" height="64" rx="12" ry="12" class="page"/>
+  <text x="870" y="628" text-anchor="middle" class="label">Job Detail Page</text>
+  <text x="870" y="650" text-anchor="middle" class="path">/jobs/&lt;id&gt;/</text>
+
+  <rect x="680" y="710" width="380" height="64" rx="12" ry="12" class="page"/>
+  <text x="870" y="738" text-anchor="middle" class="label">Visit Company Redirect</text>
+  <text x="870" y="760" text-anchor="middle" class="path">/jobs/visit-company/&lt;id&gt;/</text>
+
+  <rect x="680" y="820" width="380" height="64" rx="12" ry="12" class="page"/>
+  <text x="870" y="848" text-anchor="middle" class="label">User Dashboard</text>
+  <text x="870" y="870" text-anchor="middle" class="path">/jobs/dashboard/</text>
+
+  <rect x="680" y="930" width="380" height="64" rx="12" ry="12" class="page"/>
+  <text x="870" y="958" text-anchor="middle" class="label">Apply Job Action</text>
+  <text x="870" y="980" text-anchor="middle" class="path">/jobs/apply/&lt;job_id&gt;/</text>
+
+  <rect x="680" y="1040" width="380" height="64" rx="12" ry="12" class="page"/>
+  <text x="870" y="1068" text-anchor="middle" class="label">Interview Page</text>
+  <text x="870" y="1090" text-anchor="middle" class="path">/jobs/interview/&lt;application_id&gt;/</text>
+
+  <rect x="680" y="1150" width="380" height="64" rx="12" ry="12" class="page"/>
+  <text x="870" y="1178" text-anchor="middle" class="label">Interview Result Page</text>
+  <text x="870" y="1200" text-anchor="middle" class="path">/jobs/finish-interview/&lt;application_id&gt;/</text>
+
+  <!-- Admin/HR -->
+  <rect x="1175" y="380" width="380" height="64" rx="12" ry="12" class="page"/>
+  <text x="1365" y="408" text-anchor="middle" class="label">HR Dashboard</text>
+  <text x="1365" y="430" text-anchor="middle" class="path">/jobs/hr-dashboard/</text>
+
+  <rect x="1175" y="490" width="380" height="64" rx="12" ry="12" class="page"/>
+  <text x="1365" y="518" text-anchor="middle" class="label">Admin Dashboard</text>
+  <text x="1365" y="540" text-anchor="middle" class="path">/jobs/admin-dashboard/</text>
+
+  <rect x="1175" y="600" width="380" height="64" rx="12" ry="12" class="page"/>
+  <text x="1365" y="628" text-anchor="middle" class="label">Update Application Status Action</text>
+  <text x="1365" y="650" text-anchor="middle" class="path">/jobs/update-status/&lt;app_id&gt;/&lt;status&gt;/</text>
+
+  <rect x="1175" y="710" width="380" height="64" rx="12" ry="12" class="page"/>
+  <text x="1365" y="738" text-anchor="middle" class="label">Django Admin Panel</text>
+  <text x="1365" y="760" text-anchor="middle" class="path">/admin/</text>
+
+  <!-- External/Auth -->
+  <rect x="1640" y="380" width="210" height="64" rx="12" ry="12" class="page"/>
+  <text x="1745" y="408" text-anchor="middle" class="label">Accounts Pages</text>
+  <text x="1745" y="430" text-anchor="middle" class="path">/accounts/...</text>
+
+  <rect x="1640" y="490" width="210" height="64" rx="12" ry="12" class="page"/>
+  <text x="1745" y="518" text-anchor="middle" class="label">Jobs Account Pages</text>
+  <text x="1745" y="540" text-anchor="middle" class="path">/jobs/account/...</text>
+
+  <!-- connectors inside sections -->
+  <line x1="340" y1="355" x2="340" y2="380" class="line"/>
+  <line x1="870" y1="355" x2="870" y2="380" class="line"/>
+  <line x1="1365" y1="355" x2="1365" y2="380" class="line"/>
+  <line x1="1745" y1="355" x2="1745" y2="380" class="line"/>
+
+  <line x1="340" y1="444" x2="340" y2="490" class="line"/>
+  <line x1="340" y1="554" x2="340" y2="600" class="line"/>
+  <line x1="340" y1="664" x2="340" y2="710" class="line"/>
+
+  <line x1="870" y1="444" x2="870" y2="490" class="line"/>
+  <line x1="870" y1="554" x2="870" y2="600" class="line"/>
+  <line x1="870" y1="664" x2="870" y2="710" class="line"/>
+  <line x1="870" y1="774" x2="870" y2="820" class="line"/>
+  <line x1="870" y1="884" x2="870" y2="930" class="line"/>
+  <line x1="870" y1="994" x2="870" y2="1040" class="line"/>
+  <line x1="870" y1="1104" x2="870" y2="1150" class="line"/>
+
+  <line x1="1365" y1="444" x2="1365" y2="490" class="line"/>
+  <line x1="1365" y1="554" x2="1365" y2="600" class="line"/>
+  <line x1="1365" y1="664" x2="1365" y2="710" class="line"/>
+
+  <line x1="1745" y1="444" x2="1745" y2="490" class="line"/>
+
+  <!-- cross-links for hierarchy understanding -->
+  <polyline points="1060,962 1135,962 1135,632 1175,632" class="line"/>
+  <polyline points="1060,1072 1115,1072 1115,412 1175,412" class="line"/>
+  <polyline points="1060,1182 1115,1182 1115,522 1175,522" class="line"/>
+
+  <!-- Notes -->
+  <rect x="90" y="1260" width="820" height="48" rx="10" ry="10" class="note-box"/>
+  <text x="110" y="1290" class="note">Dynamic pages are shown using parameter placeholders such as &lt;id&gt;, &lt;slug&gt;, and &lt;application_id&gt;.</text>
+
+  <rect x="950" y="1260" width="900" height="48" rx="10" ry="10" class="note-box"/>
+  <text x="970" y="1290" class="note">Website map is based on current Django routing in project, users, jobs, and allauth account URLs.</text>
+</svg>

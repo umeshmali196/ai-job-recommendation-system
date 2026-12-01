@@ -1,0 +1,87 @@
+@startuml
+title AI Powered Job Recommendation System - Sequence Diagram
+
+skinparam backgroundColor #EEF4FA
+skinparam sequence {
+  ArrowColor #5F7486
+  LifeLineBorderColor #7B9DBC
+  LifeLineBackgroundColor #FBFDFF
+  ParticipantBorderColor #6F93B5
+  ParticipantBackgroundColor #FFFFFF
+  ActorBorderColor #223647
+  ActorBackgroundColor #FFFFFF
+  ActivationBorderColor #7B9DBC
+  ActivationBackgroundColor #DFEAF5
+}
+skinparam note {
+  BackgroundColor #FFF7DA
+  BorderColor #CAA32F
+}
+
+actor "User (Candidate)" as User
+boundary "Portal UI" as UI
+control "Auth Service" as Auth
+control "Profile Service" as Profile
+control "Job Service" as Job
+control "Recommendation Engine" as Rec
+control "Application Service" as App
+actor "HR/Admin" as HR
+control "Interview Service" as Interview
+
+User -> UI: 1. openPortal()
+UI --> User: 2. showLoginPage()
+User -> UI: 3. enterCredentials()
+UI -> Auth: 4. login(username, password)
+activate Auth
+
+alt Login success
+  Auth --> UI: 5. authSuccess(userId)
+  deactivate Auth
+
+  UI -> Profile: 6. getProfile(userId)
+  activate Profile
+  Profile --> UI: 7. profileData()
+  UI -> Profile: 8. getResume(userId)
+  Profile --> UI: 9. resumeData(resume)
+  deactivate Profile
+
+  loop Browse/Search jobs
+    User -> UI: 10. searchJobs(criteria)
+    UI -> Job: 11. getJobs(criteria)
+    activate Job
+    Job --> UI: 12. jobList()
+    User -> UI: 13. selectJob(jobId)
+    UI -> Job: 14. getJobDetails(jobId)
+    Job --> UI: 15. jobDetails()
+    deactivate Job
+  end
+
+  UI -> Rec: 16. generateRecommendations(resume, jobData)
+  activate Rec
+  Rec --> UI: 17. recommendedJobs(matchScore)
+  deactivate Rec
+
+  opt User applies for a job
+    User -> UI: 18. applyJob(jobId)
+    UI -> App: 19. validateApplication(userId, jobId)
+    activate App
+    UI -> App: 20. createApplication(userId, jobId, matchScore)
+    App --> UI: 21. applicationCreated(appId)
+    App -> HR: 22. reviewApplication(appId)
+    HR --> App: 23. updateStatus(shortlisted)
+    App -> Interview: 24. conductInterview(appId)
+    activate Interview
+    Interview --> App: 25. interviewResult(score, result)
+    deactivate Interview
+    App --> UI: 26. finalResult(status, score)
+    deactivate App
+    UI --> User: 27. displayFinalResult()
+  end
+
+else Login failure
+  Auth --> UI: authFailure(errorMessage)
+  deactivate Auth
+  UI --> User: showLoginError()
+end
+
+@enduml

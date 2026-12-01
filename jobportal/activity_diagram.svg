@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1900" viewBox="0 0 1800 1900">
+  <defs>
+    <style>
+      .bg { fill: #eef4fa; }
+      .frame { fill: #fbfdff; stroke: #7b9dbc; stroke-width: 2.4; }
+      .title { font: 700 30px 'Segoe UI', Arial, sans-serif; fill: #17324d; }
+      .subtitle { font: 600 16px 'Segoe UI', Arial, sans-serif; fill: #43607a; }
+      .section { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #17324d; }
+      .action { fill: #ffffff; stroke: #8da6bd; stroke-width: 2; }
+      .decision { fill: #fff7da; stroke: #caa32f; stroke-width: 2; }
+      .node-text { font: 600 14px 'Segoe UI', Arial, sans-serif; fill: #223647; }
+      .guard { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #8a6200; }
+      .flow { fill: none; stroke: #4d5a66; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+      .divider { stroke: #223647; stroke-width: 2.5; }
+      .start { fill: #223647; }
+      .final-outer { fill: #ffffff; stroke: #223647; stroke-width: 2.5; }
+      .final-inner { fill: #223647; }
+      .note { font: 600 13px 'Segoe UI', Arial, sans-serif; fill: #43607a; }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#4d5a66"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1800" height="1900" class="bg"/>
+  <rect x="60" y="40" width="1680" height="1820" rx="18" ry="18" class="frame"/>
+
+  <text x="900" y="85" text-anchor="middle" class="title">AI Powered Job Recommendation System</text>
+  <text x="900" y="115" text-anchor="middle" class="subtitle">Activity Diagram</text>
+
+  <line x1="150" y1="145" x2="1650" y2="145" class="divider"/>
+
+  <circle cx="900" cy="190" r="14" class="start"/>
+
+  <rect x="800" y="235" width="200" height="48" rx="18" ry="18" class="action"/>
+  <text x="900" y="265" text-anchor="middle" class="node-text">Open Home Interface</text>
+
+  <polygon points="900,330 980,385 900,440 820,385" class="decision"/>
+  <text x="900" y="390" text-anchor="middle" class="node-text">Select Role?</text>
+
+  <text x="520" y="470" text-anchor="middle" class="section">Candidate Flow</text>
+  <text x="1280" y="470" text-anchor="middle" class="section">HR / Admin Flow</text>
+
+  <!-- Candidate actions -->
+  <rect x="410" y="500" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="520" y="530" text-anchor="middle" class="node-text">Register / Login</text>
+
+  <rect x="410" y="580" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="520" y="610" text-anchor="middle" class="node-text">Manage Profile</text>
+
+  <rect x="410" y="660" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="520" y="690" text-anchor="middle" class="node-text">Upload / Update Resume</text>
+
+  <rect x="410" y="740" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="520" y="770" text-anchor="middle" class="node-text">Search and Browse Jobs</text>
+
+  <rect x="410" y="820" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="520" y="850" text-anchor="middle" class="node-text">View Job Details</text>
+
+  <polygon points="520,905 600,960 520,1015 440,960" class="decision"/>
+  <text x="520" y="953" text-anchor="middle" class="node-text">Resume</text>
+  <text x="520" y="972" text-anchor="middle" class="node-text">Available?</text>
+
+  <rect x="410" y="1060" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="520" y="1090" text-anchor="middle" class="node-text">NLP Resume Analysis</text>
+
+  <rect x="410" y="1140" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="520" y="1170" text-anchor="middle" class="node-text">Skill Matching</text>
+
+  <rect x="410" y="1220" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="520" y="1250" text-anchor="middle" class="node-text">Calculate Match Percentage</text>
+
+  <rect x="410" y="1300" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="520" y="1330" text-anchor="middle" class="node-text">Apply for Job</text>
+
+  <rect x="410" y="1380" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="520" y="1410" text-anchor="middle" class="node-text">Track Application Status</text>
+
+  <polygon points="520,1465 600,1520 520,1575 440,1520" class="decision"/>
+  <text x="520" y="1513" text-anchor="middle" class="node-text">Shortlisted</text>
+  <text x="520" y="1532" text-anchor="middle" class="node-text">for Interview?</text>
+
+  <rect x="410" y="1620" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="520" y="1650" text-anchor="middle" class="node-text">Attend Interview</text>
+
+  <!-- System actions -->
+  <rect x="790" y="580" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="900" y="610" text-anchor="middle" class="node-text">Authenticate User</text>
+
+  <rect x="790" y="740" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="900" y="770" text-anchor="middle" class="node-text">Display Job Listings</text>
+
+  <rect x="790" y="820" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="900" y="850" text-anchor="middle" class="node-text">Show Job Information</text>
+
+  <rect x="790" y="1300" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="900" y="1330" text-anchor="middle" class="node-text">Store Application</text>
+
+  <rect x="790" y="1380" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="900" y="1410" text-anchor="middle" class="node-text">Update User Dashboard</text>
+
+  <rect x="790" y="1620" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="900" y="1650" text-anchor="middle" class="node-text">Run Face Verification</text>
+
+  <rect x="790" y="1700" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="900" y="1730" text-anchor="middle" class="node-text">Generate Interview Result</text>
+
+  <!-- HR/Admin actions -->
+  <rect x="1170" y="500" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="1280" y="530" text-anchor="middle" class="node-text">HR / Admin Login</text>
+
+  <rect x="1170" y="580" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="1280" y="610" text-anchor="middle" class="node-text">Manage Job Categories</text>
+
+  <rect x="1170" y="660" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="1280" y="690" text-anchor="middle" class="node-text">Create / Update Job Listing</text>
+
+  <rect x="1170" y="740" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="1280" y="770" text-anchor="middle" class="node-text">Track Company Activity</text>
+
+  <rect x="1170" y="1300" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="1280" y="1330" text-anchor="middle" class="node-text">Review Application</text>
+
+  <rect x="1170" y="1380" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="1280" y="1410" text-anchor="middle" class="node-text">Update Application Status</text>
+
+  <rect x="1170" y="1460" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="1280" y="1490" text-anchor="middle" class="node-text">View HR / Admin Dashboard</text>
+
+  <rect x="1170" y="1540" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="1280" y="1570" text-anchor="middle" class="node-text">View Analytics Summary</text>
+
+  <!-- Bottom merge -->
+  <rect x="790" y="1760" width="220" height="48" rx="18" ry="18" class="action"/>
+  <text x="900" y="1790" text-anchor="middle" class="node-text">Process Completed</text>
+
+  <circle cx="900" cy="1840" r="16" class="final-outer"/>
+  <circle cx="900" cy="1840" r="8" class="final-inner"/>
+
+  <!-- Main top flow -->
+  <line x1="900" y1="204" x2="900" y2="235" class="flow" marker-end="url(#arrow)"/>
+  <line x1="900" y1="283" x2="900" y2="330" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- Role split -->
+  <polyline points="820,385 520,385 520,500" class="flow" marker-end="url(#arrow)"/>
+  <text x="664" y="372" class="guard">[Candidate]</text>
+  <polyline points="980,385 1280,385 1280,500" class="flow" marker-end="url(#arrow)"/>
+  <text x="1040" y="372" class="guard">[HR/Admin]</text>
+
+  <!-- Candidate path -->
+  <line x1="520" y1="548" x2="520" y2="580" class="flow" marker-end="url(#arrow)"/>
+  <line x1="520" y1="628" x2="520" y2="660" class="flow" marker-end="url(#arrow)"/>
+  <line x1="520" y1="708" x2="520" y2="740" class="flow" marker-end="url(#arrow)"/>
+  <line x1="520" y1="788" x2="520" y2="820" class="flow" marker-end="url(#arrow)"/>
+  <line x1="520" y1="868" x2="520" y2="905" class="flow" marker-end="url(#arrow)"/>
+
+  <polyline points="520,1015 520,1060" class="flow" marker-end="url(#arrow)"/>
+  <text x="536" y="1042" class="guard">[Yes]</text>
+
+  <polyline points="440,960 340,960 340,684 410,684" class="flow" marker-end="url(#arrow)"/>
+  <text x="352" y="946" class="guard">[No]</text>
+
+  <line x1="520" y1="1108" x2="520" y2="1140" class="flow" marker-end="url(#arrow)"/>
+  <line x1="520" y1="1188" x2="520" y2="1220" class="flow" marker-end="url(#arrow)"/>
+  <line x1="520" y1="1268" x2="520" y2="1300" class="flow" marker-end="url(#arrow)"/>
+  <line x1="520" y1="1348" x2="520" y2="1380" class="flow" marker-end="url(#arrow)"/>
+  <line x1="520" y1="1428" x2="520" y2="1465" class="flow" marker-end="url(#arrow)"/>
+
+  <polyline points="520,1575 520,1620" class="flow" marker-end="url(#arrow)"/>
+  <text x="536" y="1600" class="guard">[Yes]</text>
+
+  <polyline points="600,1520 720,1520 720,1784 790,1784" class="flow" marker-end="url(#arrow)"/>
+  <text x="614" y="1508" class="guard">[No]</text>
+
+  <!-- System interaction with candidate -->
+  <polyline points="630,524 790,524 790,604" class="flow" marker-end="url(#arrow)"/>
+  <polyline points="790,764 630,764" class="flow" marker-end="url(#arrow)"/>
+  <polyline points="630,844 790,844" class="flow" marker-end="url(#arrow)"/>
+
+  <polyline points="630,1324 790,1324" class="flow" marker-end="url(#arrow)"/>
+  <polyline points="1010,1404 630,1404" class="flow" marker-end="url(#arrow)"/>
+
+  <polyline points="630,1644 790,1644" class="flow" marker-end="url(#arrow)"/>
+  <line x1="900" y1="1668" x2="900" y2="1700" class="flow" marker-end="url(#arrow)"/>
+  <line x1="900" y1="1748" x2="900" y2="1760" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- HR/Admin path -->
+  <line x1="1280" y1="548" x2="1280" y2="580" class="flow" marker-end="url(#arrow)"/>
+  <line x1="1280" y1="628" x2="1280" y2="660" class="flow" marker-end="url(#arrow)"/>
+  <line x1="1280" y1="708" x2="1280" y2="740" class="flow" marker-end="url(#arrow)"/>
+
+  <polyline points="1010,1324 1170,1324" class="flow" marker-end="url(#arrow)"/>
+
+  <line x1="1280" y1="1348" x2="1280" y2="1380" class="flow" marker-end="url(#arrow)"/>
+  <line x1="1280" y1="1428" x2="1280" y2="1460" class="flow" marker-end="url(#arrow)"/>
+  <line x1="1280" y1="1508" x2="1280" y2="1540" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- Bottom merge and end -->
+  <polyline points="1390,1564 1510,1564 1510,1784 1010,1784" class="flow" marker-end="url(#arrow)"/>
+  <polyline points="630,1644 700,1644 700,1784 790,1784" class="flow" marker-end="url(#arrow)"/>
+  <line x1="900" y1="1808" x2="900" y2="1824" class="flow" marker-end="url(#arrow)"/>
+</svg>

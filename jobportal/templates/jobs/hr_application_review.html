@@ -1,0 +1,404 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .review-shell {
+        width: min(1320px, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: 1.5rem 0 2.5rem;
+    }
+
+    .review-layout {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 1.25rem;
+        align-items: start;
+    }
+
+    .review-sidebar,
+    .review-panel {
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
+    }
+
+    .review-sidebar {
+        position: sticky;
+        top: 92px;
+        padding: 1rem;
+    }
+
+    .review-avatar {
+        width: 56px;
+        height: 56px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-size: 1.35rem;
+        font-weight: 800;
+    }
+
+    .review-nav {
+        display: grid;
+        gap: 0.45rem;
+        margin-top: 1rem;
+    }
+
+    .review-nav a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem;
+        border-radius: 8px;
+        color: #0f172a;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .review-nav a:hover,
+    .review-nav a.active {
+        background: #eff6ff;
+        color: #1d4ed8;
+    }
+
+    .review-main {
+        min-width: 0;
+    }
+
+    .review-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .review-title {
+        margin: 0.35rem 0 0.25rem;
+        color: #0f172a;
+        font-size: clamp(1.7rem, 3vw, 2.35rem);
+        font-weight: 800;
+    }
+
+    .review-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 390px;
+        gap: 1rem;
+    }
+
+    .review-panel {
+        padding: 1.1rem;
+    }
+
+    .snapshot-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+    }
+
+    .score-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.85rem;
+        margin-top: 0.85rem;
+    }
+
+    .info-tile {
+        min-width: 0;
+        padding: 0.9rem;
+        border-radius: 8px;
+        background: #f8fafc;
+    }
+
+    .info-label {
+        color: #64748b;
+        font-size: 0.74rem;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    .info-value {
+        margin-top: 0.25rem;
+        color: #0f172a;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+    }
+
+    .decision-box {
+        border: 1px solid rgba(37, 99, 235, 0.2);
+        border-radius: 8px;
+        background: #eff6ff;
+        padding: 1rem;
+    }
+
+    .decision-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+
+    .timeline-item {
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        border-radius: 8px;
+        padding: 0.9rem;
+    }
+
+    .sticky-actions {
+        position: sticky;
+        top: 92px;
+    }
+
+    @media (max-width: 1100px) {
+        .review-layout,
+        .review-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .review-sidebar,
+        .sticky-actions {
+            position: static;
+        }
+
+        .review-nav {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 768px) {
+        .review-shell {
+            width: min(100% - 1rem, 1320px);
+            padding-top: 1rem;
+        }
+
+        .review-header,
+        .snapshot-grid,
+        .score-grid,
+        .decision-buttons,
+        .review-nav {
+            grid-template-columns: 1fr;
+        }
+
+        .review-header {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="review-shell">
+    <div class="review-layout">
+        <aside class="review-sidebar">
+            <a href="{% url 'hr_dashboard' %}" class="small fw-semibold text-decoration-none">
+                <i class="fa-solid fa-arrow-left me-1"></i>Back to HR Dashboard
+            </a>
+            <div class="d-flex align-items-center gap-3 mt-3">
+                <div class="review-avatar">{{ application.full_name|default:application.user.username|first|upper }}</div>
+                <div class="min-w-0">
+                    <div class="fw-bold text-truncate">{{ application.full_name }}</div>
+                    <div class="small text-muted text-truncate">{{ application.job.title }}</div>
+                </div>
+            </div>
+            <nav class="review-nav" aria-label="Candidate review sections">
+                <a class="active" href="#snapshot"><i class="fa-solid fa-id-card"></i>Snapshot</a>
+                <a href="#decision-panel"><i class="fa-solid fa-scale-balanced"></i>Decision</a>
+                <a href="#timeline"><i class="fa-solid fa-clock-rotate-left"></i>Timeline</a>
+            </nav>
+        </aside>
+
+        <main class="review-main">
+            <div class="review-header">
+                <div>
+                    <div class="small text-muted fw-semibold">Candidate Review</div>
+                    <h1 class="review-title">{{ application.full_name }}</h1>
+                    <p class="text-muted mb-0">{{ application.job.title }} at {{ application.job.company }}</p>
+                </div>
+                <span class="badge text-bg-light border fs-6">{{ application.status }}</span>
+            </div>
+
+            <div class="review-grid">
+                <section>
+                    <div id="snapshot" class="review-panel mb-3">
+                        <h2 class="h4 mb-3">Candidate Snapshot</h2>
+                        <div class="snapshot-grid">
+                            <div class="info-tile">
+                                <div class="info-label">Phone</div>
+                                <div class="info-value">{{ application.phone_number|default:"Not added" }}</div>
+                            </div>
+                            <div class="info-tile">
+                                <div class="info-label">Email</div>
+                                <div class="info-value">{{ application.email|default:"Not added" }}</div>
+                            </div>
+                        </div>
+                        <div class="score-grid">
+                            <div class="info-tile">
+                                <div class="info-label">Match</div>
+                                <div class="info-value">{{ application.match_percentage|floatformat:0 }}%</div>
+                            </div>
+                            <div class="info-tile">
+                                <div class="info-label">Resume</div>
+                                <div class="info-value">{{ application.resume_score|floatformat:0 }}%</div>
+                            </div>
+                            <div class="info-tile">
+                                <div class="info-label">Interview</div>
+                                <div class="info-value">{{ application.interview_score|floatformat:0 }}%</div>
+                            </div>
+                            <div class="info-tile">
+                                <div class="info-label">Final</div>
+                                <div class="info-value">{{ application.final_score|floatformat:0 }}%</div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <h3 class="h5 mb-2">Skills</h3>
+                            <div class="rounded border p-3 text-muted mb-3">{{ application.skills|default:"Candidate skills were not added separately." }}</div>
+                            <div class="text-muted small mb-2"><strong>Matched skills:</strong> {{ application.matched_skills|default:"Not available yet" }}</div>
+                            <div class="text-muted small"><strong>Missing skills:</strong> {{ application.missing_skills|default:"No major skill gaps detected" }}</div>
+                        </div>
+
+                        {% if application.cover_letter %}
+                            <div class="mt-4">
+                                <h3 class="h5 mb-2">Cover Letter</h3>
+                                <div class="rounded border p-3 text-muted">{{ application.cover_letter|linebreaksbr }}</div>
+                            </div>
+                        {% endif %}
+
+                        <div class="d-flex flex-wrap gap-2 mt-4">
+                            {% if application.resume %}
+                                <a href="{{ application.resume.url }}" target="_blank" class="btn btn-outline-primary">
+                                    <i class="fa-solid fa-file-lines me-1"></i>View Resume
+                                </a>
+                            {% endif %}
+                            {% if application.status == "Interview Scheduled" or application.status == "Interview Completed" %}
+                                <a href="{% url 'interview' application.id %}" class="btn btn-outline-secondary">
+                                    <i class="fa-solid fa-video me-1"></i>Open Interview Room
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div id="timeline" class="review-panel">
+                        <h2 class="h4 mb-3">Application Timeline</h2>
+                        <div class="d-grid gap-3">
+                            {% for event in timeline %}
+                                <div class="timeline-item">
+                                    <div class="d-flex justify-content-between align-items-start gap-3">
+                                        <div>
+                                            <div class="fw-semibold">{{ event.status }}</div>
+                                            <div class="text-muted small">{{ event.note|default:"No note added." }}</div>
+                                        </div>
+                                        <div class="text-muted small text-nowrap">{{ event.created_at|date:"M d, Y H:i" }}</div>
+                                    </div>
+                                </div>
+                            {% empty %}
+                                <div class="rounded bg-light p-4 text-center text-muted">Timeline updates will appear here.</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </section>
+
+                <aside class="sticky-actions">
+                    <div id="decision-panel" class="review-panel mb-3">
+                        <h2 class="h4 mb-3">HR Decision</h2>
+                        <div class="decision-box mb-3">
+                            <div class="fw-bold mb-1">After Interview Action</div>
+                            <div class="small text-muted">Approve the candidate as Selected or reject the candidate after reviewing interview and resume scores.</div>
+                        </div>
+
+                        <form method="post" class="row g-3" id="hrDecisionForm">
+                            {% csrf_token %}
+                            <div class="col-12">
+                                <label class="form-label fw-semibold" for="{{ form.status.id_for_label }}">{{ form.status.label }}</label>
+                                {{ form.status }}
+                                {% for error in form.status.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold" for="{{ form.hr_notes.id_for_label }}">{{ form.hr_notes.label }}</label>
+                                {{ form.hr_notes }}
+                                {% for error in form.hr_notes.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold" for="{{ form.interview_date.id_for_label }}">{{ form.interview_date.label }}</label>
+                                {{ form.interview_date }}
+                                {% for error in form.interview_date.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold" for="{{ form.interview_link.id_for_label }}">{{ form.interview_link.label }}</label>
+                                {{ form.interview_link }}
+                                {% for error in form.interview_link.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            {% if application.status == "Interview Completed" or application.status == "Selected" or application.status == "Rejected" %}
+                                <div class="col-12 decision-buttons">
+                                    <button type="button" class="btn btn-success" data-decision="Selected">
+                                        <i class="fa-solid fa-check me-1"></i>Approve
+                                    </button>
+                                    <button type="button" class="btn btn-outline-danger" data-decision="Rejected">
+                                        <i class="fa-solid fa-xmark me-1"></i>Reject
+                                    </button>
+                                </div>
+                            {% endif %}
+
+                            <div class="col-12 d-grid">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa-solid fa-floppy-disk me-1"></i>Save Review
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="review-panel">
+                        <h2 class="h4 mb-3">AI Summary</h2>
+                        <p class="text-muted mb-3">{{ application.ai_summary|default:"AI summary will update after screening and interview evaluation." }}</p>
+                        <div class="rounded bg-light p-3 mb-3">
+                            <div class="info-label">Suggested Salary</div>
+                            <div class="fw-semibold">{{ application.salary_suggestion|default:"Will be calculated after evaluation" }}</div>
+                        </div>
+                        {% if application.offer_letter %}
+                            <div class="rounded border p-3">
+                                <div class="info-label mb-1">Offer Letter</div>
+                                <pre class="mb-0 small" style="white-space: pre-wrap;">{{ application.offer_letter }}</pre>
+                            </div>
+                        {% endif %}
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const statusField = document.getElementById("{{ form.status.id_for_label }}");
+    const notesField = document.getElementById("{{ form.hr_notes.id_for_label }}");
+    const form = document.getElementById("hrDecisionForm");
+
+    document.querySelectorAll("[data-decision]").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const decision = button.getAttribute("data-decision");
+            if (statusField) {
+                statusField.value = decision;
+            }
+            if (notesField && !notesField.value.trim()) {
+                notesField.value = decision === "Selected"
+                    ? "Candidate approved after interview review."
+                    : "Candidate rejected after interview review.";
+            }
+            if (form) {
+                form.submit();
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

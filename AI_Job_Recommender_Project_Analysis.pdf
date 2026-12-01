@@ -1,0 +1,3300 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R] /Count 12 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 4305 >>
+stream
+BT
+/F1 8 Tf
+45 812 Td
+(AI Job Recommender - Project Analysis) Tj
+ET
+BT
+/F1 8 Tf
+500 25 Td
+(Page 1 of 12) Tj
+ET
+BT
+/F2 17 Tf
+45 787 Td
+(AI-Powered Job Recommendation System - Project Analysis) Tj
+ET
+BT
+/F2 17 Tf
+45 769 Td
+(Report) Tj
+ET
+BT
+/F1 9 Tf
+45 745 Td
+(Analysis date: 2 August 2026) Tj
+ET
+BT
+/F1 9 Tf
+45 733 Td
+(Scope: Every readable first-party file under C:\\AI_JOB_RECOMMENDER, recursively. Binary) Tj
+ET
+BT
+/F1 9 Tf
+45 721 Td
+(assets and uploaded documents were inventoried by path/type/size rather than interpreted.) Tj
+ET
+BT
+/F1 9 Tf
+45 709 Td
+(The embedded virtual environments \(.venv/ and jobportal/venv/\) are generated third-party) Tj
+ET
+BT
+/F1 9 Tf
+45 697 Td
+(installations and are not first-party source; they were excluded from source-level review.) Tj
+ET
+BT
+/F2 13 Tf
+45 679 Td
+(Executive Summary) Tj
+ET
+BT
+/F1 9 Tf
+45 655 Td
+(This is a monolithic, server-rendered Django job portal. It has three installed apps:) Tj
+ET
+BT
+/F1 9 Tf
+55 637 Td
+(- `users`: standard Django `User` registration plus a one-to-one candidate profile and) Tj
+ET
+BT
+/F1 9 Tf
+55 625 Td
+(GitHub social-account synchronisation.) Tj
+ET
+BT
+/F1 9 Tf
+55 613 Td
+(- `jobs`: the real application core: job listing/search, applications, saved jobs,) Tj
+ET
+BT
+/F1 9 Tf
+55 601 Td
+(dashboard, HR workflow, a deterministic resume matching heuristic, and deterministic) Tj
+ET
+BT
+/F1 9 Tf
+55 589 Td
+(interview scoring.) Tj
+ET
+BT
+/F1 9 Tf
+55 577 Td
+(- `recommendations`: an incomplete placeholder that defines a model but has neither) Tj
+ET
+BT
+/F1 9 Tf
+55 565 Td
+(migrations nor an integrated route or service.) Tj
+ET
+BT
+/F1 9 Tf
+45 547 Td
+(The application renders HTML through Django templates and has no REST/JSON API, serializers,) Tj
+ET
+BT
+/F1 9 Tf
+45 535 Td
+(custom middleware, or production deployment configuration. Its "AI" implementation is TF-IDF) Tj
+ET
+BT
+/F1 9 Tf
+45 523 Td
+(+ cosine similarity plus hand-written scoring rules; installed transformer/face-recognition) Tj
+ET
+BT
+/F1 9 Tf
+45 511 Td
+(packages are not used by the first-party application runtime.) Tj
+ET
+BT
+/F1 9 Tf
+45 493 Td
+(The foundation is credible for a learning project: models have relationships and) Tj
+ET
+BT
+/F1 9 Tf
+45 481 Td
+(constraints, CSRF/auth middleware is enabled, the core code passes manage.py check and the) Tj
+ET
+BT
+/F1 9 Tf
+45 469 Td
+(discovered test suite. However, the project is not production-ready due to committed) Tj
+ET
+BT
+/F1 9 Tf
+45 457 Td
+(personal resumes/media, a hard-coded development secret, DEBUG=True, oversized inline) Tj
+ET
+BT
+/F1 9 Tf
+45 445 Td
+(templates, weak upload validation, unguarded destructive GET endpoints, duplicated) Tj
+ET
+BT
+/F1 9 Tf
+45 433 Td
+(routes/assets, and an unmaintained/over-pinned requirements file.) Tj
+ET
+BT
+/F2 13 Tf
+45 415 Td
+(Repository Inventory) Tj
+ET
+BT
+/F2 10 Tf
+45 391 Td
+(Top-level content) Tj
+ET
+BT
+/F1 7 Tf
+45 373 Td
+(Location | Contents / purpose | Review result) Tj
+ET
+BT
+/F1 7 Tf
+45 361 Td
+(`jobportal/` | Django project, apps, templates, static/media, requirements, local) Tj
+ET
+BT
+/F1 7 Tf
+45 349 Td
+(server logs, diagrams | Primary source tree) Tj
+ET
+BT
+/F1 7 Tf
+45 337 Td
+(`logo/` | 11 company logo image assets | Presentation assets; not referenced by) Tj
+ET
+BT
+/F1 7 Tf
+45 325 Td
+(first-party Python) Tj
+ET
+BT
+/F1 7 Tf
+45 313 Td
+(`daigrams/` | PNG/Word/PDF design artefacts \(directory name is misspelled\) |) Tj
+ET
+BT
+/F1 7 Tf
+45 301 Td
+(Documentation artefacts; contains prior diagrams) Tj
+ET
+BT
+/F1 7 Tf
+45 289 Td
+(`*.png` at root | UI screenshots | Evidence/reference only) Tj
+ET
+BT
+/F1 7 Tf
+45 277 Td
+(`hr_dashboard_updated.html`, `hr_review_updated.html`, `interview_questions_page.html`) Tj
+ET
+BT
+/F1 7 Tf
+45 265 Td
+(| Large standalone static design prototypes \(2,174 / 1,444 / 1,346 lines\) |) Tj
+ET
+BT
+/F1 7 Tf
+45 253 Td
+(Duplicate/non-routed UI source) Tj
+ET
+BT
+/F1 7 Tf
+45 241 Td
+(`AI Powered Job Recommendation System.docx` | Project documentation | Binary document;) Tj
+ET
+BT
+/F1 7 Tf
+45 229 Td
+(inventoried only) Tj
+ET
+BT
+/F1 7 Tf
+45 217 Td
+(`.venv/` | Workspace virtual environment | Generated dependency content; excluded) Tj
+ET
+BT
+/F2 10 Tf
+45 199 Td
+(Django project tree) Tj
+ET
+BT
+/F3 8 Tf
+45 181 Td
+() Tj
+ET
+BT
+/F3 8 Tf
+45 169 Td
+(jobportal/) Tj
+ET
+BT
+/F3 8 Tf
+45 157 Td
+(??? manage.py                         Django command entry point) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 4693 >>
+stream
+BT
+/F1 8 Tf
+45 812 Td
+(AI Job Recommender - Project Analysis) Tj
+ET
+BT
+/F1 8 Tf
+500 25 Td
+(Page 2 of 12) Tj
+ET
+BT
+/F3 8 Tf
+45 787 Td
+(??? requirements.txt                  64 pinned packages) Tj
+ET
+BT
+/F3 8 Tf
+45 775 Td
+(??? README.md                         Setup and feature claims) Tj
+ET
+BT
+/F3 8 Tf
+45 763 Td
+(??? jobportal/                        Settings, root URLs, ASGI/WSGI, home view) Tj
+ET
+BT
+/F3 8 Tf
+45 751 Td
+(??? users/                            Candidate profile, registration, GitHub sync) Tj
+ET
+BT
+/F3 8 Tf
+45 739 Td
+(?   ??? migrations/                   6 schema migrations) Tj
+ET
+BT
+/F3 8 Tf
+45 727 Td
+(?   ??? templatetags/                 social provider availability tag) Tj
+ET
+BT
+/F3 8 Tf
+45 715 Td
+(??? jobs/                             Domain and workflow implementation) Tj
+ET
+BT
+/F3 8 Tf
+45 703 Td
+(?   ??? migrations/                   22 schema/data migrations) Tj
+ET
+BT
+/F3 8 Tf
+45 691 Td
+(?   ??? utils.py                      Matching, parsing, scoring, offer helpers) Tj
+ET
+BT
+/F3 8 Tf
+45 679 Td
+(?   ??? face_detection.py             Unused local webcam demo) Tj
+ET
+BT
+/F3 8 Tf
+45 667 Td
+(??? recommendations/                  Incomplete Recommendation model placeholder) Tj
+ET
+BT
+/F3 8 Tf
+45 655 Td
+(??? templates/                        20 Django HTML templates) Tj
+ET
+BT
+/F3 8 Tf
+45 643 Td
+(??? static/css/style.css              Two-line placeholder stylesheet) Tj
+ET
+BT
+/F3 8 Tf
+45 631 Td
+(??? media/                            10 logo images, 2 profile photos, 37 resume copies) Tj
+ET
+BT
+/F3 8 Tf
+45 619 Td
+(??? *diagram*.svg, sequence_diagram.puml, diagrams_export.html) Tj
+ET
+BT
+/F3 8 Tf
+45 607 Td
+(??? server.out.log / server.err.log   Runtime artefacts \(empty at review\)) Tj
+ET
+BT
+/F3 8 Tf
+45 595 Td
+(??? tmp_edge_profile/                 Browser runtime artefacts) Tj
+ET
+BT
+/F3 8 Tf
+45 583 Td
+(??? venv/                             Committed virtual environment \(generated; 14k+) Tj
+ET
+BT
+/F3 8 Tf
+45 571 Td
+(files\)) Tj
+ET
+BT
+/F3 8 Tf
+45 559 Td
+() Tj
+ET
+BT
+/F2 10 Tf
+45 541 Td
+(Readable-source coverage and asset inventory) Tj
+ET
+BT
+/F1 9 Tf
+45 523 Td
+(Reviewed source includes all Python modules, all migrations, 20 Django templates, the three) Tj
+ET
+BT
+/F1 9 Tf
+45 511 Td
+(root standalone HTML prototypes, CSS, README, requirements, PlantUML, SVG/HTML diagrams, and) Tj
+ET
+BT
+/F1 9 Tf
+45 499 Td
+(empty log files. Empty package markers \(__init__.py\) and empty tests were recorded as such.) Tj
+ET
+BT
+/F1 9 Tf
+55 481 Td
+(- Source-heavy files: `jobs/views.py` \(753 lines\), `jobs/utils.py` \(265\),) Tj
+ET
+BT
+/F1 9 Tf
+55 469 Td
+(`jobs/models.py` \(139\), `jobportal/settings.py` \(137\), and inline-heavy) Tj
+ET
+BT
+/F1 9 Tf
+55 457 Td
+(`templates/base.html` \(1,096\).) Tj
+ET
+BT
+/F1 9 Tf
+55 445 Td
+(- Template-specific CSS dominates templates; `static/css/style.css` explicitly says it) Tj
+ET
+BT
+/F1 9 Tf
+55 433 Td
+(is a placeholder.) Tj
+ET
+BT
+/F1 9 Tf
+55 421 Td
+(- `media/` contains 5 PNG, 3 JFIF, 2 JPG/JPEG logo/profile photos and 37 uploaded resume) Tj
+ET
+BT
+/F1 9 Tf
+55 409 Td
+(documents \(16 PDF and 21 DOCX\). Most resumes are duplicated storage-name variants of the) Tj
+ET
+BT
+/F1 9 Tf
+55 397 Td
+(same documents, containing likely personal data.) Tj
+ET
+BT
+/F1 9 Tf
+55 385 Td
+(- Root screenshots/diagrams/logos and `media/` assets are binary and therefore were) Tj
+ET
+BT
+/F1 9 Tf
+55 373 Td
+(catalogued, not semantically extracted.) Tj
+ET
+BT
+/F2 13 Tf
+45 355 Td
+(Architecture) Tj
+ET
+BT
+/F2 10 Tf
+45 331 Td
+(Architectural style) Tj
+ET
+BT
+/F1 9 Tf
+45 313 Td
+(Classic Django MVT \(Model-View-Template\) monolith on SQLite:) Tj
+ET
+BT
+/F3 8 Tf
+45 295 Td
+() Tj
+ET
+BT
+/F3 8 Tf
+45 283 Td
+(flowchart LR) Tj
+ET
+BT
+/F3 8 Tf
+45 271 Td
+(    Browser --> Middleware[Django security/session/CSRF/auth middleware]) Tj
+ET
+BT
+/F3 8 Tf
+45 259 Td
+(    Middleware --> RootURLs[jobportal.urls]) Tj
+ET
+BT
+/F3 8 Tf
+45 247 Td
+(    RootURLs --> Users[users app]) Tj
+ET
+BT
+/F3 8 Tf
+45 235 Td
+(    RootURLs --> Jobs[jobs app]) Tj
+ET
+BT
+/F3 8 Tf
+45 223 Td
+(    RootURLs --> Allauth[django-allauth]) Tj
+ET
+BT
+/F3 8 Tf
+45 211 Td
+(    Jobs --> Models[\(SQLite: auth + users + jobs + allauth tables\)]) Tj
+ET
+BT
+/F3 8 Tf
+45 199 Td
+(    Users --> Models) Tj
+ET
+BT
+/F3 8 Tf
+45 187 Td
+(    Jobs --> Engine[TF-IDF / heuristic scoring in jobs.utils]) Tj
+ET
+BT
+/F3 8 Tf
+45 175 Td
+(    Engine --> Models) Tj
+ET
+BT
+/F3 8 Tf
+45 163 Td
+(    Jobs --> Templates[Django templates + Bootstrap/Chart.js CDNs]) Tj
+ET
+BT
+/F3 8 Tf
+45 151 Td
+(    Users --> Templates) Tj
+ET
+BT
+/F3 8 Tf
+45 139 Td
+(    Templates --> Browser) Tj
+ET
+BT
+/F3 8 Tf
+45 127 Td
+(    Jobs --> Media[Local MEDIA_ROOT resumes/photos/logos]) Tj
+ET
+BT
+/F3 8 Tf
+45 115 Td
+(    Allauth --> OAuth[Google/GitHub OAuth]) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 4293 >>
+stream
+BT
+/F1 8 Tf
+45 812 Td
+(AI Job Recommender - Project Analysis) Tj
+ET
+BT
+/F1 8 Tf
+500 25 Td
+(Page 3 of 12) Tj
+ET
+BT
+/F3 8 Tf
+45 787 Td
+() Tj
+ET
+BT
+/F1 9 Tf
+45 769 Td
+(The project has a single process and database. Business logic is mostly placed in) Tj
+ET
+BT
+/F1 9 Tf
+45 757 Td
+(function-based views and jobs.utils; no service layer, repository abstraction, Celery) Tj
+ET
+BT
+/F1 9 Tf
+45 745 Td
+(worker, cache, background task, DRF API, or external model-serving layer exists.) Tj
+ET
+BT
+/F2 10 Tf
+45 727 Td
+(Configuration and entry points) Tj
+ET
+BT
+/F1 9 Tf
+55 709 Td
+(- `manage.py`, `jobportal/asgi.py`, and `jobportal/wsgi.py` bootstrap) Tj
+ET
+BT
+/F1 9 Tf
+55 697 Td
+(`jobportal.settings` for commands, ASGI, and WSGI respectively.) Tj
+ET
+BT
+/F1 9 Tf
+55 685 Td
+(- `jobportal/settings.py` configures Django 6.0.3, SQLite \(`BASE_DIR/db.sqlite3`\),) Tj
+ET
+BT
+/F1 9 Tf
+55 673 Td
+(templates, local static/media paths, console email, standard password validators,) Tj
+ET
+BT
+/F1 9 Tf
+55 661 Td
+(allauth, Google/GitHub providers, Jazzmin, and three local apps.) Tj
+ET
+BT
+/F1 9 Tf
+55 649 Td
+(- `jobportal/urls.py` owns root paths, includes `users.urls`, `jobs.urls`, and allauth) Tj
+ET
+BT
+/F1 9 Tf
+55 637 Td
+(routes; it also duplicates several job routes directly at root.) Tj
+ET
+BT
+/F1 9 Tf
+55 625 Td
+(- `jobportal/views.py` serves a no-content favicon and the home-page aggregate counts.) Tj
+ET
+BT
+/F2 13 Tf
+45 607 Td
+(App Descriptions) Tj
+ET
+BT
+/F2 10 Tf
+45 583 Td
+(`users`) Tj
+ET
+BT
+/F1 9 Tf
+45 565 Td
+(Purpose: candidate account creation and profile lifecycle. It uses Django's built-in) Tj
+ET
+BT
+/F1 9 Tf
+45 553 Td
+(auth.User, adds Profile through a one-to-one relation, creates/saves profiles on post_save,) Tj
+ET
+BT
+/F1 9 Tf
+45 541 Td
+(offers a registration form, edits profile data from the jobs dashboard, and copies GitHub) Tj
+ET
+BT
+/F1 9 Tf
+45 529 Td
+(social-account fields into Profile.) Tj
+ET
+BT
+/F1 9 Tf
+45 511 Td
+(There is only one URL in users/urls.py: the empty path maps to register, included both at) Tj
+ET
+BT
+/F1 9 Tf
+45 499 Td
+(/register/ and /users/. /users/ therefore unexpectedly shows the registration page rather) Tj
+ET
+BT
+/F1 9 Tf
+45 487 Td
+(than a profile resource.) Tj
+ET
+BT
+/F2 10 Tf
+45 469 Td
+(`jobs`) Tj
+ET
+BT
+/F1 9 Tf
+45 451 Td
+(Purpose: core job-market workflow. It defines jobs, candidate applications, saved jobs, and) Tj
+ET
+BT
+/F1 9 Tf
+45 439 Td
+(status history; lists/filter jobs; accepts applications and files; calculates) Tj
+ET
+BT
+/F1 9 Tf
+45 427 Td
+(recommendation/resume/interview/offer metrics; renders candidate and HR dashboards;) Tj
+ET
+BT
+/F1 9 Tf
+45 415 Td
+(schedules interviews; sends console-email notifications; and exposes administrative views.) Tj
+ET
+BT
+/F2 10 Tf
+45 397 Td
+(`recommendations`) Tj
+ET
+BT
+/F1 9 Tf
+45 379 Td
+(Purpose as written: placeholder persistence for Recommendation\(user, job, match_score\). It) Tj
+ET
+BT
+/F1 9 Tf
+45 367 Td
+(has a trivial home view, no URL configuration, no migration, no admin registration, no use) Tj
+ET
+BT
+/F1 9 Tf
+45 355 Td
+(in views/utilities/templates, and no tests. Actual recommendations are calculated on demand) Tj
+ET
+BT
+/F1 9 Tf
+45 343 Td
+(in jobs.utils.recommend_jobs_for_profile and are not stored.) Tj
+ET
+BT
+/F2 13 Tf
+45 325 Td
+(Django Components) Tj
+ET
+BT
+/F2 10 Tf
+45 301 Td
+(Models and database schema) Tj
+ET
+BT
+/F1 7 Tf
+45 283 Td
+(Model | Responsibility | Key fields / constraints) Tj
+ET
+BT
+/F1 7 Tf
+45 271 Td
+(Built-in `auth.User` | Account, password, staff/superuser flags | Used for login and) Tj
+ET
+BT
+/F1 7 Tf
+45 259 Td
+(staff authorization) Tj
+ET
+BT
+/F1 7 Tf
+45 247 Td
+(`users.Profile` | Candidate details and uploaded media | `OneToOne\(User\)`,) Tj
+ET
+BT
+/F1 7 Tf
+45 235 Td
+(contact/headline/location/skills/summary, GitHub fields, photo, resume, `updated_at`) Tj
+ET
+BT
+/F1 7 Tf
+45 223 Td
+(`jobs.Job` | Recruiter-entered opening |) Tj
+ET
+BT
+/F1 7 Tf
+45 211 Td
+(title/company/location/category/type/salary/role metadata/skills/description/company) Tj
+ET
+BT
+/F1 7 Tf
+45 199 Td
+(media and click counters) Tj
+ET
+BT
+/F1 7 Tf
+45 187 Td
+(`jobs.Application` | One candidate application to one job | FKs to User and Job,) Tj
+ET
+BT
+/F1 7 Tf
+45 175 Td
+(resume/contact, status, interview data, JSON questions/answers, scores, offer data;) Tj
+ET
+BT
+/F1 7 Tf
+45 163 Td
+(unique `\(user, job\)`) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 4719 >>
+stream
+BT
+/F1 8 Tf
+45 812 Td
+(AI Job Recommender - Project Analysis) Tj
+ET
+BT
+/F1 8 Tf
+500 25 Td
+(Page 4 of 12) Tj
+ET
+BT
+/F1 7 Tf
+45 787 Td
+(`jobs.ApplicationTimeline` | Auditable status/activity record | FK to Application,) Tj
+ET
+BT
+/F1 7 Tf
+45 775 Td
+(nullable actor FK User, status/note/time) Tj
+ET
+BT
+/F1 7 Tf
+45 763 Td
+(`jobs.SavedJob` | Candidate bookmark | User-Job join table; unique `\(user, job\)`) Tj
+ET
+BT
+/F1 7 Tf
+45 751 Td
+(`recommendations.Recommendation` | Intended saved recommendation | User-Job join +) Tj
+ET
+BT
+/F1 7 Tf
+45 739 Td
+(float score; **no migration/table is created by current migrations**) Tj
+ET
+BT
+/F2 10 Tf
+45 721 Td
+(ER overview) Tj
+ET
+BT
+/F3 8 Tf
+45 703 Td
+() Tj
+ET
+BT
+/F3 8 Tf
+45 691 Td
+(erDiagram) Tj
+ET
+BT
+/F3 8 Tf
+45 679 Td
+(    AUTH_USER ||--|| PROFILE : "has") Tj
+ET
+BT
+/F3 8 Tf
+45 667 Td
+(    AUTH_USER ||--o{ APPLICATION : "submits") Tj
+ET
+BT
+/F3 8 Tf
+45 655 Td
+(    JOB ||--o{ APPLICATION : "receives") Tj
+ET
+BT
+/F3 8 Tf
+45 643 Td
+(    APPLICATION ||--o{ APPLICATION_TIMELINE : "records") Tj
+ET
+BT
+/F3 8 Tf
+45 631 Td
+(    AUTH_USER o|--o{ APPLICATION_TIMELINE : "acts on") Tj
+ET
+BT
+/F3 8 Tf
+45 619 Td
+(    AUTH_USER ||--o{ SAVED_JOB : "saves") Tj
+ET
+BT
+/F3 8 Tf
+45 607 Td
+(    JOB ||--o{ SAVED_JOB : "is saved") Tj
+ET
+BT
+/F3 8 Tf
+45 595 Td
+(    AUTH_USER ||--o{ RECOMMENDATION : "would receive") Tj
+ET
+BT
+/F3 8 Tf
+45 583 Td
+(    JOB ||--o{ RECOMMENDATION : "would be recommended") Tj
+ET
+BT
+/F3 8 Tf
+45 571 Td
+() Tj
+ET
+BT
+/F3 8 Tf
+45 559 Td
+(    AUTH_USER { bigint id PK }) Tj
+ET
+BT
+/F3 8 Tf
+45 547 Td
+(    PROFILE { bigint id PK bigint user_id FK file resume image profile_photo }) Tj
+ET
+BT
+/F3 8 Tf
+45 535 Td
+(    JOB { bigint id PK string title string company string category text skills_required) Tj
+ET
+BT
+/F3 8 Tf
+45 523 Td
+(}) Tj
+ET
+BT
+/F3 8 Tf
+45 511 Td
+(    APPLICATION { bigint id PK bigint user_id FK bigint job_id FK string status json) Tj
+ET
+BT
+/F3 8 Tf
+45 499 Td
+(generated_questions json submitted_answers }) Tj
+ET
+BT
+/F3 8 Tf
+45 487 Td
+(    APPLICATION_TIMELINE { bigint id PK bigint application_id FK bigint actor_id FK) Tj
+ET
+BT
+/F3 8 Tf
+45 475 Td
+(string status }) Tj
+ET
+BT
+/F3 8 Tf
+45 463 Td
+(    SAVED_JOB { bigint id PK bigint user_id FK bigint job_id FK }) Tj
+ET
+BT
+/F3 8 Tf
+45 451 Td
+(    RECOMMENDATION { bigint id PK bigint user_id FK bigint job_id FK float match_score }) Tj
+ET
+BT
+/F3 8 Tf
+45 439 Td
+() Tj
+ET
+BT
+/F1 9 Tf
+45 421 Td
+(Application stores denormalized candidate name/email/phone/skills and computed scores to) Tj
+ET
+BT
+/F1 9 Tf
+45 409 Td
+(preserve an application snapshot. Job skills and profile skills are comma-delimited) Tj
+ET
+BT
+/F1 9 Tf
+45 397 Td
+(TextFields rather than normalized skill entities; that is simple but limits validation,) Tj
+ET
+BT
+/F1 9 Tf
+45 385 Td
+(indexing, synonym handling, and query accuracy. Job.salary is text, which forces fragile) Tj
+ET
+BT
+/F1 9 Tf
+45 373 Td
+(number extraction for salary suggestions.) Tj
+ET
+BT
+/F2 10 Tf
+45 355 Td
+(Migrations) Tj
+ET
+BT
+/F1 9 Tf
+55 337 Td
+(- `users` migrations `0001`-`0006`: create `Profile`, make skills optional, add resume,) Tj
+ET
+BT
+/F1 9 Tf
+55 325 Td
+(GitHub fields, contact/headline/location/summary, and photo.) Tj
+ET
+BT
+/F1 9 Tf
+55 313 Td
+(- `jobs` migrations `0001`-`0022`: start with `Job`, add company/details, add) Tj
+ET
+BT
+/F1 9 Tf
+55 301 Td
+(`Application`, evolve status/score/interview fields, add category/location/role fields,) Tj
+ET
+BT
+/F1 9 Tf
+55 289 Td
+(seed/category-backfill jobs, add `SavedJob`, and finally add `ApplicationTimeline`,) Tj
+ET
+BT
+/F1 9 Tf
+55 277 Td
+(workflow fields, backfill data, and unique application constraint.) Tj
+ET
+BT
+/F1 9 Tf
+55 265 Td
+(- Data migrations: `0017` categorizes existing jobs by keyword; `0018` converts offline) Tj
+ET
+BT
+/F1 9 Tf
+55 253 Td
+(interviews to online; `0019` seeds eight sample category jobs; `0022` silently deletes) Tj
+ET
+BT
+/F1 9 Tf
+55 241 Td
+(duplicate application pairs before imposing the unique constraint and creates one) Tj
+ET
+BT
+/F1 9 Tf
+55 229 Td
+(timeline event per legacy application.) Tj
+ET
+BT
+/F2 10 Tf
+45 211 Td
+(Views, URLs, templates, and request flow) Tj
+ET
+BT
+/F1 9 Tf
+45 193 Td
+(There are no class-based application views aside from Django's built-in LoginView and) Tj
+ET
+BT
+/F1 9 Tf
+45 181 Td
+(LogoutView.) Tj
+ET
+BT
+/F1 7 Tf
+45 163 Td
+(Route group | View\(s\) | Template / response | Access) Tj
+ET
+BT
+/F1 7 Tf
+45 151 Td
+(`/` and `/favicon.ico` | `home`, `favicon` | `home.html`; 204 | Public) Tj
+ET
+BT
+/F1 7 Tf
+45 139 Td
+(`/register/`, `/users/` | `users.register` | `users/register.html` | Public) Tj
+ET
+BT
+/F1 7 Tf
+45 127 Td
+(`/login/`, `/logout/` | allauth-compatible Django auth views | `users/login.html`;) Tj
+ET
+BT
+/F1 7 Tf
+45 115 Td
+(redirect home | Public / session user) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 5138 >>
+stream
+BT
+/F1 8 Tf
+45 812 Td
+(AI Job Recommender - Project Analysis) Tj
+ET
+BT
+/F1 8 Tf
+500 25 Td
+(Page 5 of 12) Tj
+ET
+BT
+/F1 7 Tf
+45 787 Td
+(`/accounts/...` | django-allauth | Provider/account views | Provider-dependent) Tj
+ET
+BT
+/F1 7 Tf
+45 775 Td
+(`/jobs/` | `job_list` | `jobs/job_list.html` | Public) Tj
+ET
+BT
+/F1 7 Tf
+45 763 Td
+(`/jobs/category/<slug>/` | `category_jobs` | `jobs/category_jobs.html` | Public) Tj
+ET
+BT
+/F1 7 Tf
+45 751 Td
+(`/job/<id>/` or `/jobs/<id>/` | `job_detail` | `jobs/job_detail.html` | Public) Tj
+ET
+BT
+/F1 7 Tf
+45 739 Td
+(`/apply/<id>/` or `/jobs/apply/<id>/` | `apply_job` | `jobs/apply.html` | Login) Tj
+ET
+BT
+/F1 7 Tf
+45 727 Td
+(required) Tj
+ET
+BT
+/F1 7 Tf
+45 715 Td
+(`/save/<id>/`, `/jobs/save/<id>/` | `toggle_save_job` | redirect | Login + POST) Tj
+ET
+BT
+/F1 7 Tf
+45 703 Td
+(required) Tj
+ET
+BT
+/F1 7 Tf
+45 691 Td
+(`/dashboard/` / legacy `/jobs/dashboard/` | `dashboard` | `users/dashboard.html` |) Tj
+ET
+BT
+/F1 7 Tf
+45 679 Td
+(Login required) Tj
+ET
+BT
+/F1 7 Tf
+45 667 Td
+(saved/success/delete routes | `saved_jobs`, `application_success`,) Tj
+ET
+BT
+/F1 7 Tf
+45 655 Td
+(`delete_application` | templates/redirect | Login required) Tj
+ET
+BT
+/F1 7 Tf
+45 643 Td
+(company visit | `visit_company` | External redirect | Public) Tj
+ET
+BT
+/F1 7 Tf
+45 631 Td
+(HR routes | `hr_dashboard`, `hr_application_review`, `update_status`,) Tj
+ET
+BT
+/F1 7 Tf
+45 619 Td
+(`admin_dashboard` | HR templates/redirect | Staff required) Tj
+ET
+BT
+/F1 7 Tf
+45 607 Td
+(interview routes | `interview`, report/download/start/finish | template/plain-text) Tj
+ET
+BT
+/F1 7 Tf
+45 595 Td
+(download | Login; object ownership except staff) Tj
+ET
+BT
+/F1 9 Tf
+45 577 Td
+(Complete application flow: URL resolver selects a function-based view ->) Tj
+ET
+BT
+/F1 9 Tf
+45 565 Td
+(decorators/middleware establish session user and enforce login/staff requirements -> view) Tj
+ET
+BT
+/F1 9 Tf
+45 553 Td
+(queries Django ORM -> for candidate flows it parses resume/local profile and invokes) Tj
+ET
+BT
+/F1 9 Tf
+45 541 Td
+(jobs.utils -> view mutates models/timeline/email where needed -> render\(\) sends a Django) Tj
+ET
+BT
+/F1 9 Tf
+45 529 Td
+(template, or redirects/downloads a plain-text interview report. No serializer, JSON) Tj
+ET
+BT
+/F1 9 Tf
+45 517 Td
+(response, fetch/XHR, or REST endpoint is present.) Tj
+ET
+BT
+/F1 9 Tf
+45 499 Td
+(Example: apply: /apply/<job_id>/ -> apply_job requires login -> rejects an existing \(user,) Tj
+ET
+BT
+/F1 9 Tf
+45 487 Td
+(job\) application -> validates JobApplicationForm -> saves provided resume into Profile ->) Tj
+ET
+BT
+/F1 9 Tf
+45 475 Td
+(extracts resume text -> calculates insights -> creates Application and timeline ->) Tj
+ET
+BT
+/F1 9 Tf
+45 463 Td
+(console-email confirmation -> stores an application id in the session -> redirect to) Tj
+ET
+BT
+/F1 9 Tf
+45 451 Td
+(application_success -> rendered success page.) Tj
+ET
+BT
+/F1 9 Tf
+45 433 Td
+(Example: HR interview: HR GETs review -> app questions are generated once/persisted -> HR) Tj
+ET
+BT
+/F1 9 Tf
+45 421 Td
+(schedules through HRApplicationUpdateForm -> timeline + console email -> candidate POSTs) Tj
+ET
+BT
+/F1 9 Tf
+45 409 Td
+(interview answers -> deterministic evaluator writes component/final scores and status ->) Tj
+ET
+BT
+/F1 9 Tf
+45 397 Td
+(interview_report or text download.) Tj
+ET
+BT
+/F2 10 Tf
+45 379 Td
+(Forms) Tj
+ET
+BT
+/F1 9 Tf
+55 361 Td
+(- `UserRegisterForm`: Django `UserCreationForm` augmented with email, optional names.) Tj
+ET
+BT
+/F1 9 Tf
+55 349 Td
+(- `CandidateProfileForm`: edits profile plus proxy fields on `User`; accepts) Tj
+ET
+BT
+/F1 9 Tf
+55 337 Td
+(PDF/DOC/DOCX resume and common image suffixes.) Tj
+ET
+BT
+/F1 9 Tf
+55 325 Td
+(- `ProfilePhotoForm`: profile image-only form with suffix validation.) Tj
+ET
+BT
+/F1 9 Tf
+55 313 Td
+(- `JobApplicationForm`: candidate application; prepopulates user/profile, requires a) Tj
+ET
+BT
+/F1 9 Tf
+55 301 Td
+(current or uploaded PDF resume.) Tj
+ET
+BT
+/F1 9 Tf
+55 289 Td
+(- `HRApplicationUpdateForm`: edits status/notes/schedule/link; requires schedule fields) Tj
+ET
+BT
+/F1 9 Tf
+55 277 Td
+(when status becomes `Interview Scheduled`.) Tj
+ET
+BT
+/F2 10 Tf
+45 259 Td
+(Admin) Tj
+ET
+BT
+/F1 9 Tf
+45 241 Td
+(users.admin registers Profile with defaults. jobs.admin registers) Tj
+ET
+BT
+/F1 9 Tf
+45 229 Td
+(Job/Application/ApplicationTimeline/SavedJob with useful display columns, filters, search,) Tj
+ET
+BT
+/F1 9 Tf
+45 217 Td
+(ordering, readonly counters, and application FK autocomplete. Jazzmin restyles Django admin.) Tj
+ET
+BT
+/F1 9 Tf
+45 205 Td
+(Recommendation is not registered.) Tj
+ET
+BT
+/F2 10 Tf
+45 187 Td
+(Templates, static, and media) Tj
+ET
+BT
+/F1 9 Tf
+45 169 Td
+(All templates inherit base.html except the unused external prototypes. base.html supplies) Tj
+ET
+BT
+/F1 9 Tf
+45 157 Td
+(navigation, alerts, a responsive drawer, Bootstrap 5.3.2 and Font Awesome CDNs, plus large) Tj
+ET
+BT
+/F1 9 Tf
+45 145 Td
+(inline CSS/JavaScript. users/dashboard.html includes Chart.js via CDN.) Tj
+ET
+BT
+/F1 9 Tf
+45 133 Td
+(templates/jobs/_job_cards.html is a reusable partial. The output set includes home,) Tj
+ET
+BT
+/F1 9 Tf
+45 121 Td
+(auth/register/logout, candidate dashboard, list/category/detail/apply/saved/success, HR) Tj
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 4729 >>
+stream
+BT
+/F1 8 Tf
+45 812 Td
+(AI Job Recommender - Project Analysis) Tj
+ET
+BT
+/F1 8 Tf
+500 25 Td
+(Page 6 of 12) Tj
+ET
+BT
+/F1 9 Tf
+45 787 Td
+(dashboard/review, interview/report, and two unused pages \(admin_dashboard.html,) Tj
+ET
+BT
+/F1 9 Tf
+45 775 Td
+(interview_result.html\).) Tj
+ET
+BT
+/F1 9 Tf
+45 757 Td
+(STATICFILES_DIRS points to jobportal/static; its only CSS file is intentionally a) Tj
+ET
+BT
+/F1 9 Tf
+45 745 Td
+(placeholder. MEDIA_ROOT is jobportal/media, exposed by static\(\) only when DEBUG is true.) Tj
+ET
+BT
+/F1 9 Tf
+45 733 Td
+(Company logos, profile photos, and private resumes are served from it in development.) Tj
+ET
+BT
+/F2 10 Tf
+45 715 Td
+(Middleware, signals, serializers, APIs) Tj
+ET
+BT
+/F1 9 Tf
+55 697 Td
+(- **Middleware:** only Django default) Tj
+ET
+BT
+/F1 9 Tf
+55 685 Td
+(security/session/common/CSRF/auth/messages/clickjacking middleware plus) Tj
+ET
+BT
+/F1 9 Tf
+55 673 Td
+(`allauth.account.middleware.AccountMiddleware`; no custom middleware.) Tj
+ET
+BT
+/F1 9 Tf
+55 661 Td
+(- **Signals:** `Profile` creation/save on `User.post_save`; allauth social-account) Tj
+ET
+BT
+/F1 9 Tf
+55 649 Td
+(add/update signals copy GitHub fields to the profile. `UsersConfig.ready\(\)` imports) Tj
+ET
+BT
+/F1 9 Tf
+55 637 Td
+(`users.signals` to register them.) Tj
+ET
+BT
+/F1 9 Tf
+55 625 Td
+(- **Serializers / REST API:** none. Django REST Framework is not a dependency.) Tj
+ET
+BT
+/F1 9 Tf
+55 613 Td
+(- **External API use:** no application HTTP client calls. Google/GitHub OAuth uses) Tj
+ET
+BT
+/F1 9 Tf
+55 601 Td
+(django-allauth; email uses Django's console backend. No genuine AI inference, map, or) Tj
+ET
+BT
+/F1 9 Tf
+55 589 Td
+(job-board API is called.) Tj
+ET
+BT
+/F2 13 Tf
+45 571 Td
+(Authentication and Authorization) Tj
+ET
+BT
+/F1 9 Tf
+45 547 Td
+(Authentication is session-based with Django ModelBackend and allauth's backend. Local users) Tj
+ET
+BT
+/F1 9 Tf
+45 535 Td
+(register through UserRegisterForm, then use Django LoginView; logout uses LogoutView and a) Tj
+ET
+BT
+/F1 9 Tf
+45 523 Td
+(POST form in the base template. Password validators are enabled. allauth mounts /accounts/) Tj
+ET
+BT
+/F1 9 Tf
+45 511 Td
+(and supports Google/GitHub login when provider app credentials/configuration exist. GitHub) Tj
+ET
+BT
+/F1 9 Tf
+45 499 Td
+(environment variables are read, while Google requires an admin-configured SocialApp.) Tj
+ET
+BT
+/F1 9 Tf
+45 481 Td
+(Authorization is role-by-flag:) Tj
+ET
+BT
+/F1 9 Tf
+55 463 Td
+(- `@login_required` protects candidate mutation/dashboard/interview functions.) Tj
+ET
+BT
+/F1 9 Tf
+55 451 Td
+(- `@staff_member_required` protects HR dashboard/review/status routes; `is_staff` users) Tj
+ET
+BT
+/F1 9 Tf
+55 439 Td
+(can access any application interview/report.) Tj
+ET
+BT
+/F1 9 Tf
+55 427 Td
+(- Object-level ownership is explicitly filtered for candidate applications; staff bypass) Tj
+ET
+BT
+/F1 9 Tf
+55 415 Td
+(that in `get_application_for_interview`.) Tj
+ET
+BT
+/F1 9 Tf
+55 403 Td
+(- There are no groups, permissions, recruiter/company tenant model, custom user model,) Tj
+ET
+BT
+/F1 9 Tf
+55 391 Td
+(rate limits, or policy layer.) Tj
+ET
+BT
+/F2 13 Tf
+45 373 Td
+(AI/ML, NLP, Resume Parsing, and Recommendation Workflow) Tj
+ET
+BT
+/F2 10 Tf
+45 349 Td
+(What is implemented) Tj
+ET
+BT
+/F1 9 Tf
+55 331 Td
+(1. `extract_text_from_resume` selects PDF or DOCX parser by extension.) Tj
+ET
+BT
+/F1 9 Tf
+55 319 Td
+(2. PDF uses `PyPDF2.PdfReader`; DOCX opens `word/document.xml` and strips XML tags with) Tj
+ET
+BT
+/F1 9 Tf
+55 307 Td
+(regex.) Tj
+ET
+BT
+/F1 9 Tf
+55 295 Td
+(3. Skills are split from comma/slash/newline text and compared by case-insensitive) Tj
+ET
+BT
+/F1 9 Tf
+55 283 Td
+(substring.) Tj
+ET
+BT
+/F1 9 Tf
+55 271 Td
+(4. `TfidfVectorizer\(stop_words="english"\)` fits exactly two documents \(resume and job) Tj
+ET
+BT
+/F1 9 Tf
+55 259 Td
+(assembled text\); cosine similarity becomes semantic score \(0-100\).) Tj
+ET
+BT
+/F1 9 Tf
+55 247 Td
+(5. Match percentage is `50% skill overlap + 35% TF-IDF similarity + 15% profile) Tj
+ET
+BT
+/F1 9 Tf
+55 235 Td
+(completion`.) Tj
+ET
+BT
+/F1 9 Tf
+55 223 Td
+(6. Resume score is a fixed formula based on word count, profile summary, GitHub, and) Tj
+ET
+BT
+/F1 9 Tf
+55 211 Td
+(skill count.) Tj
+ET
+BT
+/F1 9 Tf
+55 199 Td
+(7. Jobs are rescored in Python on each relevant page and sorted by match percentage;) Tj
+ET
+BT
+/F1 9 Tf
+55 187 Td
+(scores are not persisted to `Recommendation`.) Tj
+ET
+BT
+/F1 9 Tf
+55 175 Td
+(8. Interview questions are deterministic pseudo-random templates seeded from) Tj
+ET
+BT
+/F1 9 Tf
+55 163 Td
+(application/user/job IDs. Answers receive keyword/length/assertive-word/sentence-count) Tj
+ET
+BT
+/F1 9 Tf
+55 151 Td
+(scores; no audio/video/LLM/NLP model is used.) Tj
+ET
+BT
+/F1 9 Tf
+55 139 Td
+(9. Final score is `30% resume + 25% match + 45% interview`; salary suggestion parses) Tj
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 4435 >>
+stream
+BT
+/F1 8 Tf
+45 812 Td
+(AI Job Recommender - Project Analysis) Tj
+ET
+BT
+/F1 8 Tf
+500 25 Td
+(Page 7 of 12) Tj
+ET
+BT
+/F1 9 Tf
+55 787 Td
+(numeric substrings from a free-text salary field.) Tj
+ET
+BT
+/F2 10 Tf
+45 769 Td
+(Packages present but not used in first-party code) Tj
+ET
+BT
+/F1 9 Tf
+45 751 Td
+(sentence-transformers, transformers, torch, huggingface_hub, tokenizers, safetensors,) Tj
+ET
+BT
+/F1 9 Tf
+45 739 Td
+(face-recognition, dlib, numpy, scipy, and face_recognition_models are installed but not) Tj
+ET
+BT
+/F1 9 Tf
+45 727 Td
+(imported by application source. opencv-python is imported only by an unused local desktop) Tj
+ET
+BT
+/F1 9 Tf
+45 715 Td
+(webcam loop. Therefore, README wording such as semantic AI/face visibility should be) Tj
+ET
+BT
+/F1 9 Tf
+45 703 Td
+(presented as a future/experimental direction, not an active server capability.) Tj
+ET
+BT
+/F2 13 Tf
+45 685 Td
+(Function and Class Catalogue) Tj
+ET
+BT
+/F2 10 Tf
+45 661 Td
+(Models, forms, admin, and configuration classes) Tj
+ET
+BT
+/F1 7 Tf
+45 643 Td
+(Symbol | Purpose) Tj
+ET
+BT
+/F1 7 Tf
+45 631 Td
+(`Profile.__str__` | Shows username in admin/logging.) Tj
+ET
+BT
+/F1 7 Tf
+45 619 Td
+(`Job.__str__` / `get_skills_list` | Human label; comma-split required skills.) Tj
+ET
+BT
+/F1 7 Tf
+45 607 Td
+(`Application.Status` / `Application.__str__` | Workflow choices; human application) Tj
+ET
+BT
+/F1 7 Tf
+45 595 Td
+(label.) Tj
+ET
+BT
+/F1 7 Tf
+45 583 Td
+(`ApplicationTimeline.__str__`, `SavedJob.__str__`, `Recommendation.__str__` | Human) Tj
+ET
+BT
+/F1 7 Tf
+45 571 Td
+(labels.) Tj
+ET
+BT
+/F1 7 Tf
+45 559 Td
+(`UserRegisterForm` | Local account registration form.) Tj
+ET
+BT
+/F1 7 Tf
+45 547 Td
+(`CandidateProfileForm.__init__/clean_resume/clean_profile_photo/save` | Prefills user) Tj
+ET
+BT
+/F1 7 Tf
+45 535 Td
+(data, checks suffixes, and updates User + Profile.) Tj
+ET
+BT
+/F1 7 Tf
+45 523 Td
+(`ProfilePhotoForm.__init__/clean_profile_photo` | CSS setup and required image suffix) Tj
+ET
+BT
+/F1 7 Tf
+45 511 Td
+(check.) Tj
+ET
+BT
+/F1 7 Tf
+45 499 Td
+(`JobApplicationForm.__init__/clean_resume/clean` | Prefills candidate values and) Tj
+ET
+BT
+/F1 7 Tf
+45 487 Td
+(ensures a PDF/current resume.) Tj
+ET
+BT
+/F1 7 Tf
+45 475 Td
+(`HRApplicationUpdateForm.__init__/clean` | Styles fields and validates scheduled) Tj
+ET
+BT
+/F1 7 Tf
+45 463 Td
+(interview data.) Tj
+ET
+BT
+/F1 7 Tf
+45 451 Td
+(`JobAdmin`, `ApplicationAdmin`, `ApplicationTimelineAdmin`, `SavedJobAdmin` | Django) Tj
+ET
+BT
+/F1 7 Tf
+45 439 Td
+(admin customization.) Tj
+ET
+BT
+/F1 7 Tf
+45 427 Td
+(`UsersConfig.ready` | Imports signal handlers. `JobsConfig` / `RecommendationsConfig`) Tj
+ET
+BT
+/F1 7 Tf
+45 415 Td
+(name apps.) Tj
+ET
+BT
+/F1 7 Tf
+45 403 Td
+(`provider_enabled` template tag | Reports whether allauth has a configured provider) Tj
+ET
+BT
+/F1 7 Tf
+45 391 Td
+(app.) Tj
+ET
+BT
+/F2 10 Tf
+45 373 Td
+(User/profile functions) Tj
+ET
+BT
+/F1 7 Tf
+45 355 Td
+(Function | Purpose) Tj
+ET
+BT
+/F1 7 Tf
+45 343 Td
+(`register` | GET shows registration form; POST creates user then redirects login.) Tj
+ET
+BT
+/F1 7 Tf
+45 331 Td
+(`create_user_profile` / `save_user_profile` | Post-save profile lifecycle.) Tj
+ET
+BT
+/F1 7 Tf
+45 319 Td
+(`get_github_account` | Finds first GitHub SocialAccount.) Tj
+ET
+BT
+/F1 7 Tf
+45 307 Td
+(`sync_github_profile` | Copies GitHub OAuth extra_data fields into Profile.) Tj
+ET
+BT
+/F1 7 Tf
+45 295 Td
+(`sync_added_social_account` / `sync_updated_social_account` | Trigger GitHub profile) Tj
+ET
+BT
+/F1 7 Tf
+45 283 Td
+(sync for relevant allauth signals.) Tj
+ET
+BT
+/F2 10 Tf
+45 265 Td
+(Job view helpers and endpoints) Tj
+ET
+BT
+/F1 7 Tf
+45 247 Td
+(Function | Purpose) Tj
+ET
+BT
+/F1 7 Tf
+45 235 Td
+(`build_role_details` | Combines job-specific and category default role metadata for) Tj
+ET
+BT
+/F1 7 Tf
+45 223 Td
+(display.) Tj
+ET
+BT
+/F1 7 Tf
+45 211 Td
+(`get_saved_job_ids`, `mark_saved_jobs` | Fetch and annotate current user's saved jobs.) Tj
+ET
+BT
+/F1 7 Tf
+45 199 Td
+(`attach_match_percentages` | Scores a job iterable for logged-in user or writes zero) Tj
+ET
+BT
+/F1 7 Tf
+45 187 Td
+(for anonymous.) Tj
+ET
+BT
+/F1 7 Tf
+45 175 Td
+(`record_timeline` | Writes a workflow event.) Tj
+ET
+BT
+/F1 7 Tf
+45 163 Td
+(`build_profile_actions`, `parse_profile_skills` | Dashboard onboarding/action data.) Tj
+ET
+BT
+/F1 7 Tf
+45 151 Td
+(`build_interview_link` | Converts local interview route into absolute URL; retains) Tj
+ET
+BT
+/F1 7 Tf
+45 139 Td
+(external link.) Tj
+ET
+BT
+/F1 7 Tf
+45 127 Td
+(`send_application_confirmation`, `send_interview_invitation`,) Tj
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 5058 >>
+stream
+BT
+/F1 8 Tf
+45 812 Td
+(AI Job Recommender - Project Analysis) Tj
+ET
+BT
+/F1 8 Tf
+500 25 Td
+(Page 8 of 12) Tj
+ET
+BT
+/F1 7 Tf
+45 787 Td
+(`send_final_decision_email` | Console email notifications \(fail silently\).) Tj
+ET
+BT
+/F1 7 Tf
+45 775 Td
+(`enrich_jobs_with_application_status` | Adds in-memory status annotation by job id.) Tj
+ET
+BT
+/F1 7 Tf
+45 763 Td
+(`job_list`, `category_jobs`, `job_detail`, `visit_company` | Public) Tj
+ET
+BT
+/F1 7 Tf
+45 751 Td
+(browsing/search/detail/company counter redirect.) Tj
+ET
+BT
+/F1 7 Tf
+45 739 Td
+(`apply_job`, `application_success`, `toggle_save_job`, `saved_jobs`, `dashboard`,) Tj
+ET
+BT
+/F1 7 Tf
+45 727 Td
+(`delete_application` | Candidate workflow.) Tj
+ET
+BT
+/F1 7 Tf
+45 715 Td
+(`hr_dashboard`, `hr_application_review`, `update_status`, `admin_dashboard` | Staff) Tj
+ET
+BT
+/F1 7 Tf
+45 703 Td
+(workflow; admin dashboard only redirects to HR dashboard.) Tj
+ET
+BT
+/F1 7 Tf
+45 691 Td
+(`get_application_for_interview`, `interview`, `interview_report`,) Tj
+ET
+BT
+/F1 7 Tf
+45 679 Td
+(`download_interview_report`, `finish_interview`, `start_interview` | Interview access,) Tj
+ET
+BT
+/F1 7 Tf
+45 667 Td
+(processing, output, and legacy redirects.) Tj
+ET
+BT
+/F1 7 Tf
+45 655 Td
+(`login_view` | Unrouted duplicate manual login implementation.) Tj
+ET
+BT
+/F2 10 Tf
+45 637 Td
+(AI/recommendation utility functions) Tj
+ET
+BT
+/F1 7 Tf
+45 619 Td
+(Function | Purpose) Tj
+ET
+BT
+/F1 7 Tf
+45 607 Td
+(`split_skills`, `normalize_words` | Tokenization helpers.) Tj
+ET
+BT
+/F1 7 Tf
+45 595 Td
+(`extract_text_from_pdf`, `extract_text_from_docx`, `extract_text_from_resume` | Local) Tj
+ET
+BT
+/F1 7 Tf
+45 583 Td
+(resume text extraction.) Tj
+ET
+BT
+/F1 7 Tf
+45 571 Td
+(`calculate_semantic_match` | Two-document TF-IDF/cosine score.) Tj
+ET
+BT
+/F1 7 Tf
+45 559 Td
+(`calculate_profile_completion`, `get_profile_completion_checks` | Weighted completion) Tj
+ET
+BT
+/F1 7 Tf
+45 547 Td
+(score/data.) Tj
+ET
+BT
+/F1 7 Tf
+45 535 Td
+(`calculate_resume_insights` | Match/resume/missing-skill summary formula.) Tj
+ET
+BT
+/F1 7 Tf
+45 523 Td
+(`recommend_jobs_for_profile` | Scores, annotates, sorts, limits job instances.) Tj
+ET
+BT
+/F1 7 Tf
+45 511 Td
+(`generate_interview_questions` | Seeded template questions and keyword lists.) Tj
+ET
+BT
+/F1 7 Tf
+45 499 Td
+(`evaluate_interview` | Heuristic per-answer and aggregate interview scoring.) Tj
+ET
+BT
+/F1 7 Tf
+45 487 Td
+(`calculate_final_score`, `suggest_salary`, `build_offer_letter` | Outcome scoring and) Tj
+ET
+BT
+/F1 7 Tf
+45 475 Td
+(text generation.) Tj
+ET
+BT
+/F1 7 Tf
+45 463 Td
+(`start_face_detection` | OpenCV local webcam loop; unused, blocking, and unsuitable) Tj
+ET
+BT
+/F1 7 Tf
+45 451 Td
+(for web requests.) Tj
+ET
+BT
+/F2 10 Tf
+45 433 Td
+(Test and migration functions) Tj
+ET
+BT
+/F1 9 Tf
+45 415 Td
+(GitHubProfileSyncTests has two GitHub-sync test methods. JobCategoryTests contains four) Tj
+ET
+BT
+/F1 9 Tf
+45 403 Td
+(category/detail tests, but manage.py test discovered only the two users tests in this) Tj
+ET
+BT
+/F1 9 Tf
+45 391 Td
+(environment; this needs investigation. Data migrations define populate_job_categories,) Tj
+ET
+BT
+/F1 9 Tf
+45 379 Td
+(convert_offline_interviews_to_online, seed_remaining_category_jobs, and) Tj
+ET
+BT
+/F1 9 Tf
+45 367 Td
+(backfill_application_data, as described in the migrations section.) Tj
+ET
+BT
+/F2 13 Tf
+45 349 Td
+(Dependencies) Tj
+ET
+BT
+/F1 9 Tf
+45 325 Td
+(requirements.txt contains 64 exact pins. They can be grouped as follows.) Tj
+ET
+BT
+/F1 7 Tf
+45 307 Td
+(Group | Dependencies | Why present / observed use) Tj
+ET
+BT
+/F1 7 Tf
+45 295 Td
+(Web framework | `Django==6.0.3`, `asgiref`, `sqlparse`, `tzdata`, `pytz` | Django) Tj
+ET
+BT
+/F1 7 Tf
+45 283 Td
+(runtime; only Django/ASGI/sqlparse are direct framework needs.) Tj
+ET
+BT
+/F1 7 Tf
+45 271 Td
+(Auth/admin | `django-allauth==65.15.0`, `django-jazzmin==3.0.3`, `oauthlib`,) Tj
+ET
+BT
+/F1 7 Tf
+45 259 Td
+(`requests-oauthlib`, `PyJWT`, `cryptography`, `requests`, `urllib3`, `certifi`,) Tj
+ET
+BT
+/F1 7 Tf
+45 247 Td
+(`charset-normalizer`, `idna` | OAuth/allauth and themed admin; HTTP/auth transitive) Tj
+ET
+BT
+/F1 7 Tf
+45 235 Td
+(dependencies.) Tj
+ET
+BT
+/F1 7 Tf
+45 223 Td
+(ML used | `scikit-learn==1.8.0`, `scipy`, `joblib`, `threadpoolctl`, `numpy` | TF-IDF) Tj
+ET
+BT
+/F1 7 Tf
+45 211 Td
+(and cosine similarity; numpy/scipy transitive.) Tj
+ET
+BT
+/F1 7 Tf
+45 199 Td
+(Resume/image | `PyPDF2==3.0.1`, `pillow==12.1.1` | PDF extraction and Django) Tj
+ET
+BT
+/F1 7 Tf
+45 187 Td
+(ImageField; DOCX is parsed with stdlib zipfile.) Tj
+ET
+BT
+/F1 7 Tf
+45 175 Td
+(Unused ML/LLM | `sentence-transformers`, `transformers`, `torch`, `huggingface_hub`,) Tj
+ET
+BT
+/F1 7 Tf
+45 163 Td
+(`hf-xet`, `tokenizers`, `safetensors`, `filelock`, `fsspec`, `networkx`, `sympy`,) Tj
+ET
+BT
+/F1 7 Tf
+45 151 Td
+(`regex`, `PyYAML`, `packaging`, `tqdm`, `typing_extensions` | Installed but not) Tj
+ET
+BT
+/F1 7 Tf
+45 139 Td
+(imported by first-party runtime.) Tj
+ET
+BT
+/F1 7 Tf
+45 127 Td
+(Unused CV | `opencv-python`, `face-recognition`, `face_recognition_models`, `dlib` |) Tj
+ET
+BT
+/F1 7 Tf
+45 115 Td
+(OpenCV is only in unused webcam code; other packages unreferenced.) Tj
+ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 23 0 R >>
+endobj
+23 0 obj
+<< /Length 5113 >>
+stream
+BT
+/F1 8 Tf
+45 812 Td
+(AI Job Recommender - Project Analysis) Tj
+ET
+BT
+/F1 8 Tf
+500 25 Td
+(Page 9 of 12) Tj
+ET
+BT
+/F1 7 Tf
+45 787 Td
+(CLI/transitive | `annotated-doc`, `anyio`, `click`, `colorama`, `h11`, `httpcore`,) Tj
+ET
+BT
+/F1 7 Tf
+45 775 Td
+(`httpx`, `Jinja2`, `markdown-it-py`, `MarkupSafe`, `mdurl`, `mpmath`, `Pygments`,) Tj
+ET
+BT
+/F1 7 Tf
+45 763 Td
+(`rich`, `shellingham`, `typer`, `setuptools`, `cffi`, `pycparser` | Environment) Tj
+ET
+BT
+/F1 7 Tf
+45 751 Td
+(freeze/transitive packages, not direct application imports.) Tj
+ET
+BT
+/F1 7 Tf
+45 739 Td
+(Database mismatch | `djongo==1.3.7`, `pymongo==3.11.4` | Not configured or imported;) Tj
+ET
+BT
+/F1 7 Tf
+45 727 Td
+(application uses SQLite, so remove unless Mongo is intentionally planned.) Tj
+ET
+BT
+/F2 13 Tf
+45 709 Td
+(Duplicate, Unused, and Misleading Content) Tj
+ET
+BT
+/F1 9 Tf
+55 685 Td
+(1. `recommendations.Recommendation` is unused and has no migration/admin/URL;) Tj
+ET
+BT
+/F1 9 Tf
+55 673 Td
+(recommendation logic lives in `jobs.utils`.) Tj
+ET
+BT
+/F1 9 Tf
+55 661 Td
+(2. `jobs.face_detection.start_face_detection` is unused and only works as a local) Tj
+ET
+BT
+/F1 9 Tf
+55 649 Td
+(interactive OpenCV window.) Tj
+ET
+BT
+/F1 9 Tf
+55 637 Td
+(3. `jobs.views.login_view` is unused; root URL uses Django `LoginView`.) Tj
+ET
+BT
+/F1 9 Tf
+55 625 Td
+(4. `templates/admin_dashboard.html` and `templates/interview_result.html` are unused.) Tj
+ET
+BT
+/F1 9 Tf
+55 613 Td
+(`admin_dashboard` redirects rather than rendering the former.) Tj
+ET
+BT
+/F1 9 Tf
+55 601 Td
+(5. `/job/...`, `/apply/...`, etc. are duplicated with `/jobs/...` legacy paths, creating) Tj
+ET
+BT
+/F1 9 Tf
+55 589 Td
+(ambiguous canonical URLs and extra maintenance.) Tj
+ET
+BT
+/F1 9 Tf
+55 577 Td
+(6. Root standalone HR/interview HTML prototypes duplicate rendered template styling but) Tj
+ET
+BT
+/F1 9 Tf
+55 565 Td
+(are not Django templates/routes.) Tj
+ET
+BT
+/F1 9 Tf
+55 553 Td
+(7. `static/css/style.css` is unused in practice because styling is inline in templates.) Tj
+ET
+BT
+/F1 9 Tf
+55 541 Td
+(8. `face-recognition`, transformer stack, Djongo/Mongo, and many freeze dependencies are) Tj
+ET
+BT
+/F1 9 Tf
+55 529 Td
+(unused.) Tj
+ET
+BT
+/F1 9 Tf
+55 517 Td
+(9. Logo directories and company-logo media duplicate image assets; uploaded resume/media) Tj
+ET
+BT
+/F1 9 Tf
+55 505 Td
+(contains many duplicate copies.) Tj
+ET
+BT
+/F1 9 Tf
+55 493 Td
+(10. `JOB_CATEGORY_RULES` repeats `Job.CATEGORY_CHOICES` and category concepts also exist) Tj
+ET
+BT
+/F1 9 Tf
+55 481 Td
+(in migration keywords.) Tj
+ET
+BT
+/F2 13 Tf
+45 463 Td
+(Findings: Bugs, Security, Performance, and Code Smells) Tj
+ET
+BT
+/F2 10 Tf
+45 439 Td
+(High priority) Tj
+ET
+BT
+/F1 9 Tf
+55 421 Td
+(1. **Secrets and debug configuration committed.** `SECRET_KEY` is hard-coded and) Tj
+ET
+BT
+/F1 9 Tf
+55 409 Td
+(`DEBUG=True`; media is publicly served in debug. Move secrets/config to environment) Tj
+ET
+BT
+/F1 9 Tf
+55 397 Td
+(variables, rotate the exposed key, set production hosts/security settings, and never) Tj
+ET
+BT
+/F1 9 Tf
+55 385 Td
+(deploy DEBUG.) Tj
+ET
+BT
+/F1 9 Tf
+55 373 Td
+(2. **Sensitive files committed.** `media/resumes/` contains real resume copies and) Tj
+ET
+BT
+/F1 9 Tf
+55 361 Td
+(profile images; `venv/`, `tmp_edge_profile/`, logs, screenshots, and generated assets) Tj
+ET
+BT
+/F1 9 Tf
+55 349 Td
+(are repository clutter. Remove tracked PII/generated files using an approved) Tj
+ET
+BT
+/F1 9 Tf
+55 337 Td
+(history-remediation process, add `.gitignore`, and use protected object storage.) Tj
+ET
+BT
+/F1 9 Tf
+55 325 Td
+(3. **Destructive GET endpoint.** `delete_application` accepts GET and deletes an) Tj
+ET
+BT
+/F1 9 Tf
+55 313 Td
+(application. Require POST, CSRF protection, confirmation, and preferably soft) Tj
+ET
+BT
+/F1 9 Tf
+55 301 Td
+(withdrawal.) Tj
+ET
+BT
+/F1 9 Tf
+55 289 Td
+(4. **Open redirect risk.** `toggle_save_job` and `update_status` redirect arbitrary) Tj
+ET
+BT
+/F1 9 Tf
+55 277 Td
+(`next`/`Referer` values without host validation. Use `url_has_allowed_host_and_scheme`) Tj
+ET
+BT
+/F1 9 Tf
+55 265 Td
+(or only named internal routes.) Tj
+ET
+BT
+/F1 9 Tf
+55 253 Td
+(5. **Upload validation trusts extensions only.** Forms do not validate content type,) Tj
+ET
+BT
+/F1 9 Tf
+55 241 Td
+(size, corrupt files, image dimensions, or malware. A PDF may be a renamed arbitrary) Tj
+ET
+BT
+/F1 9 Tf
+55 229 Td
+(payload; profile resumes allow `.doc` but extractor cannot process `.doc`. Add size/type) Tj
+ET
+BT
+/F1 9 Tf
+55 217 Td
+(inspection, storage scanning, and explicit support policy.) Tj
+ET
+BT
+/F2 10 Tf
+45 199 Td
+(Correctness and maintainability) Tj
+ET
+BT
+/F1 9 Tf
+55 181 Td
+(1. `visit_company` can redirect `None`/blank when a job lacks a website, likely causing) Tj
+ET
+BT
+/F1 9 Tf
+55 169 Td
+(an error; validate presence/allowed scheme and return a safe message.) Tj
+ET
+BT
+/F1 9 Tf
+55 157 Td
+(2. `send_mail\(..., fail_silently=True\)` hides notification failures; console backend) Tj
+ET
+BT
+/F1 9 Tf
+55 145 Td
+(means no real email is sent. Log failures and use configured transactional email in) Tj
+ET
+BT
+/F1 9 Tf
+55 133 Td
+(production.) Tj
+ET
+BT
+/F1 9 Tf
+55 121 Td
+(3. `Application.resume` is required but `JobApplicationForm` makes it optional and) Tj
+ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 25 0 R >>
+endobj
+25 0 obj
+<< /Length 5558 >>
+stream
+BT
+/F1 8 Tf
+45 812 Td
+(AI Job Recommender - Project Analysis) Tj
+ET
+BT
+/F1 8 Tf
+500 25 Td
+(Page 10 of 12) Tj
+ET
+BT
+/F1 9 Tf
+55 787 Td
+(copies profile resume later. It works only through manual assignment; model/form) Tj
+ET
+BT
+/F1 9 Tf
+55 775 Td
+(semantics are confusing and error-prone.) Tj
+ET
+BT
+/F1 9 Tf
+55 763 Td
+(4. Selecting/rejecting an application is possible before an interview, and) Tj
+ET
+BT
+/F1 9 Tf
+55 751 Td
+(`update_status` bypasses HR form schedule rules; use an explicit transition policy/state) Tj
+ET
+BT
+/F1 9 Tf
+55 739 Td
+(machine.) Tj
+ET
+BT
+/F1 9 Tf
+55 727 Td
+(5. `ApplicationTimeline` records one event per explicit update but direct Django-admin) Tj
+ET
+BT
+/F1 9 Tf
+55 715 Td
+(changes do not automatically generate audit events.) Tj
+ET
+BT
+/F1 9 Tf
+55 703 Td
+(6. `Recommendation` cannot be migrated safely as written in this project history and) Tj
+ET
+BT
+/F1 9 Tf
+55 691 Td
+(will cause model/migration drift \(`makemigrations --check` should be enforced\).) Tj
+ET
+BT
+/F1 9 Tf
+55 679 Td
+(7. Test discovery finds 2 users tests despite four `jobs` test methods being present.) Tj
+ET
+BT
+/F1 9 Tf
+55 667 Td
+(Confirm test labels/discovery configuration and make CI run all apps.) Tj
+ET
+BT
+/F1 9 Tf
+55 655 Td
+(8. README says DOCX parsing and all listed features, but application form only permits) Tj
+ET
+BT
+/F1 9 Tf
+55 643 Td
+(PDF on apply and there is no actual face detection/advanced NLP/REST API. Align) Tj
+ET
+BT
+/F1 9 Tf
+55 631 Td
+(documentation with runtime.) Tj
+ET
+BT
+/F2 10 Tf
+45 613 Td
+(Performance and quality) Tj
+ET
+BT
+/F1 9 Tf
+55 595 Td
+(1. Every job-list/detail/dashboard request can read and parse a resume and fit TF-IDF) Tj
+ET
+BT
+/F1 9 Tf
+55 583 Td
+(repeatedly for every candidate/job pair. A dashboard scores `Job.objects.all\(\)`) Tj
+ET
+BT
+/F1 9 Tf
+55 571 Td
+(synchronously. Cache extracted text/features; precompute asynchronously or) Tj
+ET
+BT
+/F1 9 Tf
+55 559 Td
+(paginate/filter before scoring.) Tj
+ET
+BT
+/F1 9 Tf
+55 547 Td
+(2. Individual counters use read-modify-write \(`job.views_count += 1`\); concurrent) Tj
+ET
+BT
+/F1 9 Tf
+55 535 Td
+(requests can lose updates. Use `F\('views_count'\) + 1`.) Tj
+ET
+BT
+/F1 9 Tf
+55 523 Td
+(3. HR dashboard makes many separate status `COUNT` queries; conditional aggregation can) Tj
+ET
+BT
+/F1 9 Tf
+55 511 Td
+(reduce it to one query.) Tj
+ET
+BT
+/F1 9 Tf
+55 499 Td
+(4. Resume extraction catches every exception and returns empty text with no logging,) Tj
+ET
+BT
+/F1 9 Tf
+55 487 Td
+(making corrupted-file diagnosis impossible.) Tj
+ET
+BT
+/F1 9 Tf
+55 475 Td
+(5. TF-IDF is trained on a two-document corpus each call; it is lexical, not semantic,) Tj
+ET
+BT
+/F1 9 Tf
+55 463 Td
+(and ranking quality will be weak for synonyms, spelling variants, multi-word skills, and) Tj
+ET
+BT
+/F1 9 Tf
+55 451 Td
+(short documents.) Tj
+ET
+BT
+/F1 9 Tf
+55 439 Td
+(6. Templates are excessively large and contain repeated inline CSS/JS, hindering) Tj
+ET
+BT
+/F1 9 Tf
+55 427 Td
+(cacheability, maintainability, CSP, and accessibility review. Move into static) Tj
+ET
+BT
+/F1 9 Tf
+55 415 Td
+(bundles/templates/components.) Tj
+ET
+BT
+/F1 9 Tf
+55 403 Td
+(7. `Job.salary` / skills as text, and JSON-heavy `Application`, make reporting/querying) Tj
+ET
+BT
+/F1 9 Tf
+55 391 Td
+(harder; normalise where product requirements warrant it.) Tj
+ET
+BT
+/F2 13 Tf
+45 373 Td
+(Django Best-Practice Improvements and Refactoring Plan) Tj
+ET
+BT
+/F1 9 Tf
+55 349 Td
+(1. **Secure configuration:** introduce `.env.example`, `django-environ` or equivalent,) Tj
+ET
+BT
+/F1 9 Tf
+55 337 Td
+(split development/production settings, configure secure cookies/HTTPS/HSTS/CSRF trusted) Tj
+ET
+BT
+/F1 9 Tf
+55 325 Td
+(origins, and rotate secret keys.) Tj
+ET
+BT
+/F1 9 Tf
+55 313 Td
+(2. **Repository hygiene:** add `.gitignore` for environments, DB, media, logs, caches,) Tj
+ET
+BT
+/F1 9 Tf
+55 301 Td
+(browsers and generated reports; remove PII and duplicate artefacts from source control.) Tj
+ET
+BT
+/F1 9 Tf
+55 289 Td
+(3. **Model/service boundaries:** place matching/interview/notification logic in services) Tj
+ET
+BT
+/F1 9 Tf
+55 277 Td
+(such as `jobs/services/matching.py`, `interviews.py`, and `notifications.py`; retain) Tj
+ET
+BT
+/F1 9 Tf
+55 265 Td
+(views as orchestration only.) Tj
+ET
+BT
+/F1 9 Tf
+55 253 Td
+(4. **Canonical routing:** choose `/jobs/...` as canonical, redirect legacy paths or) Tj
+ET
+BT
+/F1 9 Tf
+55 241 Td
+(remove them, namespace app URLs, and replace hard-coded `/` links with) Tj
+ET
+BT
+/F1 9 Tf
+55 229 Td
+(`reverse`/template URLs.) Tj
+ET
+BT
+/F1 9 Tf
+55 217 Td
+(5. **Workflow integrity:** use POST-only mutations \(`require_POST`\), object permissions,) Tj
+ET
+BT
+/F1 9 Tf
+55 205 Td
+(named status transition rules, transactions around application/timeline writes, and) Tj
+ET
+BT
+/F1 9 Tf
+55 193 Td
+(audit creation regardless of UI/admin path.) Tj
+ET
+BT
+/F1 9 Tf
+55 181 Td
+(6. **File safety:** use Django validation plus MIME/magic inspection, file size limits,) Tj
+ET
+BT
+/F1 9 Tf
+55 169 Td
+(image verification, virus scanning/object storage, private download authorization, and) Tj
+ET
+BT
+/F1 9 Tf
+55 157 Td
+(periodic cleanup of stale uploads.) Tj
+ET
+BT
+/F1 9 Tf
+55 145 Td
+(7. **Recommendations:** normalise skills \(or use PostgreSQL arrays/search\), persist) Tj
+ET
+BT
+/F1 9 Tf
+55 133 Td
+(extracted resume text/features safely, queue recomputation with Celery/RQ, cache) Tj
+ET
+BT
+/F1 9 Tf
+55 121 Td
+(results, define evaluation data/metrics, and label the current system as heuristic until) Tj
+ET
+BT
+/F1 9 Tf
+55 109 Td
+(a model is proven.) Tj
+ET
+BT
+/F1 9 Tf
+55 97 Td
+(8. **Frontend:** extract shared styles/scripts to static assets, reduce template) Tj
+ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 27 0 R >>
+endobj
+27 0 obj
+<< /Length 4333 >>
+stream
+BT
+/F1 8 Tf
+45 812 Td
+(AI Job Recommender - Project Analysis) Tj
+ET
+BT
+/F1 8 Tf
+500 25 Td
+(Page 11 of 12) Tj
+ET
+BT
+/F1 9 Tf
+55 787 Td
+(duplication, add accessible form errors/labels and CSP/SRI strategy, and remove) Tj
+ET
+BT
+/F1 9 Tf
+55 775 Td
+(prototypes or turn them into actual templates.) Tj
+ET
+BT
+/F1 9 Tf
+55 763 Td
+(9. **Testing/quality:** add tests for permissions, POST-only actions, upload validation,) Tj
+ET
+BT
+/F1 9 Tf
+55 751 Td
+(state transitions, recommendation formulas, all routes, migrations, and email behaviour;) Tj
+ET
+BT
+/F1 9 Tf
+55 739 Td
+(configure coverage/lint/format/type checks and CI.) Tj
+ET
+BT
+/F1 9 Tf
+55 727 Td
+(10. **Data/deployment:** switch to PostgreSQL for production, use a custom user model) Tj
+ET
+BT
+/F1 9 Tf
+55 715 Td
+(early if future roles require it, add pagination/indexes, configure production) Tj
+ET
+BT
+/F1 9 Tf
+55 703 Td
+(static/media storage, logging, health checks, and ASGI/WSGI server deployment.) Tj
+ET
+BT
+/F2 13 Tf
+45 685 Td
+(Documentation Gaps) Tj
+ET
+BT
+/F1 9 Tf
+45 661 Td
+(The README is the only substantive developer document and it is helpful but) Tj
+ET
+BT
+/F1 9 Tf
+45 649 Td
+(incomplete/inconsistent. Missing or weak items: architecture decision record; data/PII) Tj
+ET
+BT
+/F1 9 Tf
+45 637 Td
+(retention policy; environment-variable reference for allauth; seed/admin credentials policy;) Tj
+ET
+BT
+/F1 9 Tf
+45 625 Td
+(actual test commands and expected discovery; production deployment; API statement \(there is) Tj
+ET
+BT
+/F1 9 Tf
+45 613 Td
+(none\); route canonicalisation; recommendation limitations and fairness/evaluation; resume) Tj
+ET
+BT
+/F1 9 Tf
+45 601 Td
+(upload limits; roles/permissions matrix; migration/data-seeding implications; dependency) Tj
+ET
+BT
+/F1 9 Tf
+45 589 Td
+(rationale/lock strategy; screenshots/diagrams index; and a license selection. Its repository) Tj
+ET
+BT
+/F1 9 Tf
+45 577 Td
+(tree and "future enhancements" should be reconciled with the actual current code.) Tj
+ET
+BT
+/F2 13 Tf
+45 559 Td
+(How to Run Locally) Tj
+ET
+BT
+/F1 9 Tf
+45 535 Td
+(From C:\\AI_JOB_RECOMMENDER\\jobportal on Windows:) Tj
+ET
+BT
+/F3 8 Tf
+45 517 Td
+() Tj
+ET
+BT
+/F3 8 Tf
+45 505 Td
+(py -m venv .venv) Tj
+ET
+BT
+/F3 8 Tf
+45 493 Td
+(.\\.venv\\Scripts\\Activate.ps1) Tj
+ET
+BT
+/F3 8 Tf
+45 481 Td
+(python -m pip install --upgrade pip) Tj
+ET
+BT
+/F3 8 Tf
+45 469 Td
+(pip install -r requirements.txt) Tj
+ET
+BT
+/F3 8 Tf
+45 457 Td
+(python manage.py migrate) Tj
+ET
+BT
+/F3 8 Tf
+45 445 Td
+(python manage.py createsuperuser) Tj
+ET
+BT
+/F3 8 Tf
+45 433 Td
+(python manage.py runserver) Tj
+ET
+BT
+/F3 8 Tf
+45 421 Td
+() Tj
+ET
+BT
+/F1 9 Tf
+45 403 Td
+(Open http://127.0.0.1:8000/; Django admin is at /admin/. For GitHub OAuth set) Tj
+ET
+BT
+/F1 9 Tf
+45 391 Td
+(GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET; configure a Google SocialApp through admin. The) Tj
+ET
+BT
+/F1 9 Tf
+45 379 Td
+(existing jobportal/venv can run the project, but it should not be relied on or committed.) Tj
+ET
+BT
+/F1 9 Tf
+45 367 Td
+(Use python manage.py test and python manage.py check after setup.) Tj
+ET
+BT
+/F2 13 Tf
+45 349 Td
+(Complexity and Quality Assessment) Tj
+ET
+BT
+/F1 9 Tf
+45 325 Td
+(Complexity: medium \(approximately 6-8/10\). The domain flow is multi-stage-profile, search,) Tj
+ET
+BT
+/F1 9 Tf
+45 313 Td
+(matching, application, timeline, HR review, interview, offer-and has six persistent) Tj
+ET
+BT
+/F1 9 Tf
+45 301 Td
+(first-party model concepts plus allauth models. The implementation remains structurally) Tj
+ET
+BT
+/F1 9 Tf
+45 289 Td
+(simple: function-based views, SQLite, and no distributed components.) Tj
+ET
+BT
+/F1 9 Tf
+45 271 Td
+(Code quality: moderate for an academic/portfolio project \(about 5/10\). Positives include) Tj
+ET
+BT
+/F1 9 Tf
+45 259 Td
+(readable names, useful model constraints, basic decorators, migration history, dedicated) Tj
+ET
+BT
+/F1 9 Tf
+45 247 Td
+(matching utilities, and some tests. Constraints are large God-like views/templates, dead) Tj
+ET
+BT
+/F1 9 Tf
+45 235 Td
+(code/dependencies, limited error handling/security hardening, no formal API/service) Tj
+ET
+BT
+/F1 9 Tf
+45 223 Td
+(layering, weak test coverage, and important production security/data-hygiene gaps.) Tj
+ET
+BT
+/F2 13 Tf
+45 205 Td
+(Interview Preparation Summary) Tj
+ET
+BT
+/F2 10 Tf
+45 181 Td
+(One-minute explanation) Tj
+ET
+BT
+/F1 9 Tf
+45 163 Td
+("This is a Django MVT job portal. Django's built-in User plus a Profile holds candidate) Tj
+ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 29 0 R >>
+endobj
+29 0 obj
+<< /Length 5001 >>
+stream
+BT
+/F1 8 Tf
+45 812 Td
+(AI Job Recommender - Project Analysis) Tj
+ET
+BT
+/F1 8 Tf
+500 25 Td
+(Page 12 of 12) Tj
+ET
+BT
+/F1 9 Tf
+45 787 Td
+(information. Jobs, Applications, SavedJobs, and ApplicationTimeline model the hiring) Tj
+ET
+BT
+/F1 9 Tf
+45 775 Td
+(workflow in SQLite. Candidates browse/filter roles, upload a resume, get an on-demand) Tj
+ET
+BT
+/F1 9 Tf
+45 763 Td
+(TF-IDF/cosine-similarity match score, apply, and complete a template-based scored interview.) Tj
+ET
+BT
+/F1 9 Tf
+45 751 Td
+(Staff users review applications, schedule interviews, update status, and generate an offer) Tj
+ET
+BT
+/F1 9 Tf
+45 739 Td
+(text. Authentication uses Django sessions plus django-allauth for Google/GitHub. It is a) Tj
+ET
+BT
+/F1 9 Tf
+45 727 Td
+(server-rendered application, not a REST architecture; its current AI is a transparent) Tj
+ET
+BT
+/F1 9 Tf
+45 715 Td
+(heuristic rather than a trained model.") Tj
+ET
+BT
+/F2 10 Tf
+45 697 Td
+(Likely technical questions and concise answers) Tj
+ET
+BT
+/F1 7 Tf
+45 679 Td
+(Question | Strong answer based on this codebase) Tj
+ET
+BT
+/F1 7 Tf
+45 667 Td
+(Why does `Profile` use one-to-one with `User`? | Authentication remains Django's) Tj
+ET
+BT
+/F1 7 Tf
+45 655 Td
+(proven built-in model while optional candidate/business fields are separated;) Tj
+ET
+BT
+/F1 7 Tf
+45 643 Td
+(post-save signals create the profile.) Tj
+ET
+BT
+/F1 7 Tf
+45 631 Td
+(How do you prevent duplicate applications? | `Application` has a database unique) Tj
+ET
+BT
+/F1 7 Tf
+45 619 Td
+(constraint on `\(user, job\)` and the view prechecks it. The constraint is the) Tj
+ET
+BT
+/F1 7 Tf
+45 607 Td
+(authoritative concurrent-safety layer; catch `IntegrityError` too.) Tj
+ET
+BT
+/F1 7 Tf
+45 595 Td
+(How does recommendation work? | Resume PDF/DOCX text plus job text are compared with) Tj
+ET
+BT
+/F1 7 Tf
+45 583 Td
+(two-document TF-IDF cosine similarity; skill overlap and profile completion are) Tj
+ET
+BT
+/F1 7 Tf
+45 571 Td
+(weighted into a 0-100 match. It is heuristic lexical matching, not a trained embedding) Tj
+ET
+BT
+/F1 7 Tf
+45 559 Td
+(model.) Tj
+ET
+BT
+/F1 7 Tf
+45 547 Td
+(What are limitations of the algorithm? | It recomputes per request, treats substring) Tj
+ET
+BT
+/F1 7 Tf
+45 535 Td
+(skill matches as exact enough, lacks synonym/entity extraction/evaluation/fairness) Tj
+ET
+BT
+/F1 7 Tf
+45 523 Td
+(controls, and its two-document TF-IDF corpus is weak. Precompute and validate with) Tj
+ET
+BT
+/F1 7 Tf
+45 511 Td
+(relevance metrics.) Tj
+ET
+BT
+/F1 7 Tf
+45 499 Td
+(How is authorization enforced? | `login_required` protects candidate functions,) Tj
+ET
+BT
+/F1 7 Tf
+45 487 Td
+(`staff_member_required` protects HR functions, and interview fetches filter by owning) Tj
+ET
+BT
+/F1 7 Tf
+45 475 Td
+(user unless staff. There are no group/object permission classes.) Tj
+ET
+BT
+/F1 7 Tf
+45 463 Td
+(What happens when a candidate applies? | The form validates a resume, profile resume) Tj
+ET
+BT
+/F1 7 Tf
+45 451 Td
+(is saved, insights are computed, the Application/timeline are saved, console email is) Tj
+ET
+BT
+/F1 7 Tf
+45 439 Td
+(sent, then the user is redirected to success/dashboard.) Tj
+ET
+BT
+/F1 7 Tf
+45 427 Td
+(Why use `select_related` / `prefetch_related`? | Views use them for job/user/timeline) Tj
+ET
+BT
+/F1 7 Tf
+45 415 Td
+(relations to avoid common N+1 queries; the recommendation path still needs) Tj
+ET
+BT
+/F1 7 Tf
+45 403 Td
+(optimisation.) Tj
+ET
+BT
+/F1 7 Tf
+45 391 Td
+(What would you change for production? | Remove PII/venv from Git, environment-based) Tj
+ET
+BT
+/F1 7 Tf
+45 379 Td
+(settings and secure storage, POST-only mutations, hardened uploads/private media,) Tj
+ET
+BT
+/F1 7 Tf
+45 367 Td
+(PostgreSQL, async/cached recommendation work, canonical routes, structured services,) Tj
+ET
+BT
+/F1 7 Tf
+45 355 Td
+(tests/CI/logging.) Tj
+ET
+BT
+/F1 7 Tf
+45 343 Td
+(Does the project expose an API? | No. It renders Django templates and returns) Tj
+ET
+BT
+/F1 7 Tf
+45 331 Td
+(redirects/plain text only. Adding DRF would require serializers, viewsets/permissions,) Tj
+ET
+BT
+/F1 7 Tf
+45 319 Td
+(versioning, pagination, and API tests.) Tj
+ET
+BT
+/F1 7 Tf
+45 307 Td
+(How does social login work? | django-allauth manages provider auth; GitHub allauth) Tj
+ET
+BT
+/F1 7 Tf
+45 295 Td
+(signals copy `SocialAccount.extra_data` into Profile. Google scope is configured but a) Tj
+ET
+BT
+/F1 7 Tf
+45 283 Td
+(SocialApp must be configured separately.) Tj
+ET
+BT
+/F2 13 Tf
+45 265 Td
+(Verification Performed) Tj
+ET
+BT
+/F1 9 Tf
+45 241 Td
+(Executed from jobportal/ using the repository's bundled Python environment:) Tj
+ET
+BT
+/F3 8 Tf
+45 223 Td
+() Tj
+ET
+BT
+/F3 8 Tf
+45 211 Td
+(python manage.py check  -> System check identified no issues \(0 silenced\).) Tj
+ET
+BT
+/F3 8 Tf
+45 199 Td
+(python manage.py test   -> Found 2 test\(s\); 2 passed.) Tj
+ET
+BT
+/F3 8 Tf
+45 187 Td
+() Tj
+ET
+BT
+/F1 9 Tf
+45 169 Td
+(The passing suite is not evidence of full coverage; the jobs/tests.py methods noted above) Tj
+ET
+BT
+/F1 9 Tf
+45 157 Td
+(were not discovered by the executed command and should be investigated before relying on it) Tj
+ET
+BT
+/F1 9 Tf
+45 145 Td
+(in CI.) Tj
+ET
+endstream
+endobj
+xref
+0 30
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000198 00000 n 
+0000000268 00000 n 
+0000000343 00000 n 
+0000000411 00000 n 
+0000000557 00000 n 
+0000004914 00000 n 
+0000005060 00000 n 
+0000009805 00000 n 
+0000009953 00000 n 
+0000014299 00000 n 
+0000014447 00000 n 
+0000019219 00000 n 
+0000019367 00000 n 
+0000024558 00000 n 
+0000024706 00000 n 
+0000029488 00000 n 
+0000029636 00000 n 
+0000034124 00000 n 
+0000034272 00000 n 
+0000039383 00000 n 
+0000039531 00000 n 
+0000044697 00000 n 
+0000044845 00000 n 
+0000050456 00000 n 
+0000050604 00000 n 
+0000054990 00000 n 
+0000055138 00000 n 
+trailer
+<< /Size 30 /Root 1 0 R >>
+startxref
+60192
+%%EOF
