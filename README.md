@@ -1,5 +1,3 @@
-# ai-job-recommendation-system
-AI-powered job portal with resume analysis, job recommendations and interview question generation (Django)
 
 # AI-Powered Job Recommendation System
 
